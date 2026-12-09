@@ -7,7 +7,8 @@
 #
 # Depois de instalar, prepara uma pasta de trabalho como o Passo 2 da skill manda, com o cache do npm e o
 # navegador começando vazios, faz um vídeo num estilo do catálogo e um quadro de um molde clássico, e diz
-# quanto tempo levou e quanto baixou. Leva de 3 a 10 minutos e baixa cerca de 300 MB: rode fora de aplicativo pesado.
+# quanto tempo levou e quanto ocupou no disco. Baixa cerca de 300 MB e ocupa perto de 1 GB: rode fora de aplicativo pesado.
+# Medido em 09/12/2026: 38 s para preparar a pasta, 25 s para o vídeo e o quadro; 663 MB de bibliotecas e 290 MB de navegador.
 #
 # Atenção: trocar o HOME não esconde a chave SSH da máquina. O ssh lê a pasta ~/.ssh do usuário
 # real, não a do HOME. Por isso, na máquina de quem mantém o pacote, o modo do GitHub passa mesmo
@@ -60,5 +61,5 @@ npx remotion still src/index.ts Explainer-9x16 out/classico.png > "$TRAB/remotio
 T2=$(date +%s)
 MB() { du -sm "$@" 2>/dev/null | awk '{s+=$1} END {print s+0}'; }
 echo "pasta de trabalho pronta em $((T1 - T0)) s; um vídeo e um quadro em mais $((T2 - T1)) s"
-echo "baixou: bibliotecas $(MB "$TRAB/estudio/node_modules") MB, navegador dos estilos $(MB "$HYPERFRAMES_CACHE_DIR") MB, total $(MB "$TRAB/estudio/node_modules" "$HYPERFRAMES_CACHE_DIR") MB"
+echo "no disco: bibliotecas $(MB "$TRAB/estudio/node_modules") MB, navegador dos estilos $(MB "$HYPERFRAMES_CACHE_DIR") MB, total $(MB "$TRAB/estudio/node_modules" "$HYPERFRAMES_CACHE_DIR") MB"
 echo "instalação limpa: os dois motores fizeram vídeo ($TRAB)"

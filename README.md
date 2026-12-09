@@ -28,7 +28,7 @@ Siga na ordem. Cada passo diz como conferir se deu certo.
    ```
 
    No fim, a mensagem tem que dizer `Successfully installed plugin: video@estudio-de-video`. Feche e abra o Claude Code.
-5. **A sua pasta de trabalho.** Abra o Claude Code na pasta onde você quer guardar os seus vídeos e peça: *prepare o meu estúdio de vídeo*. Ele copia o estúdio para uma pasta `estudio/`, instala o que falta e baixa o navegador que desenha os vídeos. **Essa primeira vez baixa cerca de 300 MB e leva de 3 a 10 minutos**, conforme a sua internet. Só acontece uma vez.
+5. **A sua pasta de trabalho.** Abra o Claude Code na pasta onde você quer guardar os seus vídeos e peça: *prepare o meu estúdio de vídeo*. Ele copia o estúdio para uma pasta `estudio/`, instala o que falta e baixa o navegador que desenha os vídeos. **Essa primeira vez baixa cerca de 300 MB, ocupa perto de 1 GB no disco e leva de 1 a 10 minutos**, conforme a sua internet. Só acontece uma vez.
 6. **As cores da sua marca.** Peça: *pinta o estúdio com as cores da minha marca*. Muda um arquivo só, `estudio/src/tema.ts`, e vale para todos os estilos.
 
 Se preferir o terminal ao passo 4, numa linha só:

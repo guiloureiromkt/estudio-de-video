@@ -40,7 +40,7 @@ Precisa de Node 22.19 ou mais novo (`node -v`) e de FFmpeg (`ffmpeg -version`). 
 cp -r "$PACOTE/estudio" ./estudio && (cd estudio && npm ci) && node "$PACOTE/estudio/cenas/atualizar-pasta.mjs" ./estudio
 ```
 
-Antes de rodar, avise: a primeira vez baixa cerca de 300 MB (as bibliotecas e o navegador que desenha os vídeos) e leva de 3 a 10 minutos. O último comando copia o catálogo para `cenas/estilos.json`, cria `gravacoes/` e `apoio/` e termina dizendo a versão do catálogo.
+Antes de rodar, avise: a primeira vez baixa cerca de 300 MB (as bibliotecas e o navegador que desenha os vídeos), ocupa perto de 1 GB no disco e leva de 1 a 10 minutos. O último comando copia o catálogo para `cenas/estilos.json`, cria `gravacoes/` e `apoio/` e termina dizendo a versão do catálogo.
 
 Quem já tinha a pasta da primeira versão não copia de novo: roda só o `atualizar-pasta.mjs`. Ele não muda `src/` (o tema e os moldes da pessoa), não sobrescreve nada em `public/` e não mexe em `out/`.
 

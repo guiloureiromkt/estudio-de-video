@@ -19,7 +19,7 @@ Para quem já usava a primeira versão do estúdio, a dos dez moldes. Quem está
 
 2. Abra o Claude Code na pasta onde está a sua pasta `estudio/` e peça: *atualize a minha pasta do estúdio de vídeo*.
 
-O segundo passo baixa cerca de 300 MB (duas bibliotecas e o navegador que desenha os vídeos) e leva de 3 a 10 minutos. No fim, o Claude diz a versão do catálogo que ficou na sua pasta.
+O segundo passo baixa cerca de 250 MB (duas bibliotecas e o navegador que desenha os vídeos), ocupa uns 600 MB a mais no disco e leva de 1 a 10 minutos. No fim, o Claude diz a versão do catálogo que ficou na sua pasta.
 
 ## O que o segundo passo faz na sua pasta
 
