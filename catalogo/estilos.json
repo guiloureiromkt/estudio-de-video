@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0-c",
+  "versao": "2.0.0-d",
   "data": "2026-12-09",
   "grupos": [
     {
@@ -996,6 +996,73 @@
             "usar as da pasta apoio/"
           ],
           "padrao": "sem imagens",
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        }
+      ]
+    },
+    {
+      "id": "prova-em-cima",
+      "nome": "Prova em cima",
+      "grupo": "na-tela",
+      "serve": "O número e as imagens que provam a sua fala ficam em cima. Você fala embaixo.",
+      "roteiro": "moldura",
+      "pele": {
+        "cena": "prova"
+      },
+      "demo": "docs/demos/prova-em-cima-9x16.mp4",
+      "quadro_de_conferencia": 1.2,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "apoio",
+          "tipo": "escolha",
+          "rotulo": "Imagens de apoio",
+          "pergunta": "Quer imagens na parte de cima, no trecho da fala que combina com cada uma?",
+          "opcoes": [
+            "usar as da pasta apoio/",
+            "sem imagens"
+          ],
+          "padrao": "usar as da pasta apoio/",
           "obrigatoria": false
         },
         {
