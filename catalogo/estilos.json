@@ -85,7 +85,7 @@
           "id": "gravacao",
           "tipo": "arquivo",
           "rotulo": "Gravação",
-          "pergunta": "Qual é o arquivo da sua gravação? Deste estilo só a voz entra.",
+          "pergunta": "Qual é o arquivo da sua gravação? Neste estilo só a sua voz entra.",
           "pasta": "gravacoes",
           "obrigatoria": true
         },
@@ -128,7 +128,7 @@
       "id": "caderno",
       "nome": "Caderno",
       "grupo": "listas",
-      "serve": "Folha quadriculada e bloco de notas: cada item é marcado à mão, com o seu rosto numa foto colada.",
+      "serve": "Folha quadriculada e bloco de notas. Cada item ganha um visto, e o seu rosto fica numa foto colada.",
       "roteiro": "lista",
       "pele": {
         "cena": "caderno",
@@ -182,7 +182,7 @@
       "id": "cartoes-escuros",
       "nome": "Cartões escuros",
       "grupo": "listas",
-      "serve": "Cartão de borda fina sobre o escuro, com onda de som; o item da vez acende na sua cor.",
+      "serve": "Cartão de borda fina sobre fundo escuro, com onda de som. O item da vez acende na cor da sua marca.",
       "roteiro": "lista",
       "pele": {
         "cena": "escuro",
@@ -237,7 +237,7 @@
       "id": "borda-grossa",
       "nome": "Borda grossa",
       "grupo": "listas",
-      "serve": "Cor chapada no fundo e cartão de borda preta grossa; o seu rosto numa moldura preta.",
+      "serve": "A lista entra num cartão de borda preta grossa, sobre cor chapada, com o seu rosto emoldurado.",
       "roteiro": "lista",
       "pele": {
         "cena": "borda",
@@ -292,7 +292,7 @@
       "id": "cartao-claro",
       "nome": "Cartão claro",
       "grupo": "listas",
-      "serve": "Abre com o seu rosto na tela inteira; depois ele encolhe para o canto e a lista entra num cartão claro.",
+      "serve": "Abre com o seu rosto na tela inteira. Depois ele encolhe para o canto e a lista entra num cartão claro.",
       "roteiro": "lista",
       "pele": {
         "cena": "claro",
@@ -536,7 +536,7 @@
       "id": "tres-faixas",
       "nome": "Três faixas",
       "grupo": "na-tela",
-      "serve": "Texto fino e grande no meio da tela; as imagens entram em três faixas lado a lado.",
+      "serve": "Texto fino e grande no meio da tela. As imagens entram em três faixas, lado a lado.",
       "roteiro": "fala",
       "pele": {
         "titulo": "fino",
@@ -619,7 +619,7 @@
       "id": "foto-por-cima",
       "nome": "Foto por cima",
       "grupo": "na-tela",
-      "serve": "Cada imagem cai como uma foto por cima de você; o fim resume a fala em três pontos.",
+      "serve": "Cada imagem cai como uma foto por cima de você. No fim, três pontos resumem a fala.",
       "roteiro": "fala",
       "pele": {
         "titulo": "forte",
@@ -793,7 +793,7 @@
       "id": "legenda-de-revista",
       "nome": "Legenda de revista",
       "grupo": "na-tela",
-      "serve": "Legenda grande em letra de revista, à esquerda, em duas linhas.",
+      "serve": "A sua fala vira legenda grande, em letra de revista, à esquerda e em duas linhas.",
       "roteiro": "fala",
       "pele": {
         "titulo": "serifa",
@@ -941,7 +941,7 @@
       "id": "gravado-no-celular",
       "nome": "Gravado no celular",
       "grupo": "na-tela",
-      "serve": "Legenda simples, mosaico de imagens e palavras empilhadas em duas cores.",
+      "serve": "Legenda simples por cima de você, com um mosaico de imagens e palavras empilhadas em duas cores.",
       "roteiro": "fala",
       "pele": {
         "titulo": "forte",
@@ -1072,7 +1072,7 @@
       "id": "tres-formas",
       "nome": "Três formas",
       "grupo": "sem-gravar",
-      "serve": "Triângulo, círculo e quadrado num cartaz escuro; as formas trocam de lugar a cada frase.",
+      "serve": "Triângulo, círculo e quadrado num cartaz escuro. As formas trocam de lugar a cada frase.",
       "roteiro": "letra",
       "pele": {
         "cena": "formas"
@@ -1216,7 +1216,7 @@
       "id": "forma-que-muda",
       "nome": "Forma que muda",
       "grupo": "sem-gravar",
-      "serve": "Uma forma só, que se transforma a cada frase, com o fundo alternando três cores.",
+      "serve": "Uma forma só, que se transforma a cada frase, enquanto o fundo troca entre três cores.",
       "roteiro": "letra",
       "pele": {
         "cena": "morph"
@@ -1264,7 +1264,7 @@
       "id": "papel-dobrado",
       "nome": "Papel dobrado",
       "grupo": "sem-gravar",
-      "serve": "Fundo de cor com dobras de papel e marcas de corte, letra apertada e o título numa etiqueta.",
+      "serve": "As frases em letra apertada sobre papel dobrado, com marcas de corte e o título numa etiqueta.",
       "roteiro": "letra",
       "pele": {
         "cena": "dobra"
