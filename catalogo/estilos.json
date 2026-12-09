@@ -242,6 +242,101 @@
           "avancada": true
         }
       ]
+    },
+    {
+      "id": "numero-que-cresce",
+      "nome": "Número que cresce",
+      "grupo": "na-tela",
+      "serve": "O número que você fala cresce na tela, palavra por palavra, por cima do seu rosto.",
+      "roteiro": "fala",
+      "pele": {
+        "titulo": "forte",
+        "legenda": {
+          "tipo": "contorno",
+          "serifa": false,
+          "peso": 700,
+          "tam": 5.0,
+          "y": 0.87,
+          "lado": "centro",
+          "cor": "principal",
+          "forte": "nenhum"
+        },
+        "marco": {
+          "tipo": "cresce"
+        },
+        "apoio": "cheia",
+        "chamada": "topo"
+      },
+      "demo": "docs/demos/numero-que-cresce-9x16.mp4",
+      "quadro_de_conferencia": 5.2,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "apoio",
+          "tipo": "escolha",
+          "rotulo": "Imagens de apoio",
+          "pergunta": "Quer imagens cobrindo trechos da sua fala?",
+          "opcoes": [
+            "sem imagens",
+            "usar as da pasta apoio/"
+          ],
+          "padrao": "sem imagens",
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        },
+        {
+          "id": "destaque",
+          "tipo": "escolha",
+          "rotulo": "Destaque",
+          "pergunta": "Qual palavra ou número fica enorme na tela?",
+          "opcoes": [
+            "automático"
+          ],
+          "aceita_texto": true,
+          "limite": 14,
+          "padrao": "automático",
+          "avancada": true
+        }
+      ]
     }
   ]
 }
