@@ -1208,6 +1208,73 @@
       ]
     },
     {
+      "id": "mural",
+      "nome": "Mural",
+      "grupo": "na-tela",
+      "serve": "As imagens cobrem a sua fala e, no fim, viram fotos presas com alfinete num mural.",
+      "roteiro": "moldura",
+      "pele": {
+        "cena": "mural"
+      },
+      "demo": "docs/demos/mural-9x16.mp4",
+      "quadro_de_conferencia": 5.6,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "apoio",
+          "tipo": "escolha",
+          "rotulo": "Imagens de apoio",
+          "pergunta": "Tem de 2 a 4 imagens para cobrir a fala e virar as fotos do mural? Sem imagens, o mural mostra bilhetes com as palavras fortes.",
+          "opcoes": [
+            "usar as da pasta apoio/",
+            "sem imagens"
+          ],
+          "padrao": "usar as da pasta apoio/",
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        }
+      ]
+    },
+    {
       "id": "so-letra",
       "nome": "Só letra",
       "grupo": "sem-gravar",
