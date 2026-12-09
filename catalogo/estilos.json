@@ -289,6 +289,60 @@
       "quadro_de_conferencia": 5
     },
     {
+      "id": "cartao-claro",
+      "nome": "Cartão claro",
+      "grupo": "listas",
+      "serve": "Abre com o seu rosto na tela inteira; depois ele encolhe para o canto e a lista entra num cartão claro.",
+      "roteiro": "lista",
+      "pele": {
+        "cena": "claro",
+        "numero": "ponto"
+      },
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "itens",
+          "tipo": "linhas",
+          "rotulo": "Itens",
+          "pergunta": "Quais são os itens da lista? Em branco, o Claude tira da sua fala.",
+          "min": 2,
+          "max": 6,
+          "limite": 28,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/cartao-claro-9x16.mp4",
+      "quadro_de_conferencia": 5
+    },
+    {
       "id": "palavra-gigante",
       "nome": "Palavra gigante",
       "grupo": "na-tela",
