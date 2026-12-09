@@ -1163,6 +1163,54 @@
       ],
       "demo": "docs/demos/vidro-fosco-9x16.mp4",
       "quadro_de_conferencia": 4.6
+    },
+    {
+      "id": "traco-unico",
+      "nome": "Traço único",
+      "grupo": "sem-gravar",
+      "serve": "Uma linha contínua se desenha sobre o escuro a cada frase, com letras espaçadas e um ponto de cor.",
+      "roteiro": "letra",
+      "pele": {
+        "cena": "traco"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 2,
+          "max": 8,
+          "limite": 40,
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Quer um título antes das frases?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase fica uns 2 segundos na tela.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/traco-unico-9x16.mp4",
+      "quadro_de_conferencia": 4.6
     }
   ]
 }
