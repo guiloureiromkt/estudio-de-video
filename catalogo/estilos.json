@@ -3,36 +3,148 @@
   "data": "2026-12-09",
   "grupos": [
     {
-      "id": "gravacao",
-      "nome": "Com a sua gravação"
+      "id": "na-tela",
+      "nome": "Você na tela"
+    },
+    {
+      "id": "listas",
+      "nome": "Listas e cartões"
+    },
+    {
+      "id": "sem-gravar",
+      "nome": "Sem gravar"
     }
   ],
   "estilos": [
     {
       "id": "lista-na-fala",
       "nome": "Lista na fala",
-      "grupo": "gravacao",
+      "grupo": "listas",
       "serve": "Os pontos aparecem um a um, no tempo em que você fala cada um.",
       "roteiro": "lista",
       "pele": {
         "numero": "circulo",
         "peso": 800
       },
-      "perguntas": [],
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "itens",
+          "tipo": "linhas",
+          "rotulo": "Itens",
+          "pergunta": "Quais são os pontos da lista? Em branco, o Claude tira da sua fala.",
+          "min": 2,
+          "max": 6,
+          "limite": 28,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que a pessoa deve fazer no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda palavra por palavra?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "sem legenda",
+          "avancada": true
+        }
+      ],
       "demo": "docs/demos/lista-na-fala-9x16.mp4",
       "quadro_de_conferencia": 4
     },
     {
       "id": "lista-em-barras",
       "nome": "Lista em barras",
-      "grupo": "gravacao",
+      "grupo": "listas",
       "serve": "A mesma lista, com uma barra de cor no lugar do número.",
       "roteiro": "lista",
       "pele": {
         "numero": "barra",
         "peso": 700
       },
-      "perguntas": [],
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "itens",
+          "tipo": "linhas",
+          "rotulo": "Itens",
+          "pergunta": "Quais são os pontos da lista? Em branco, o Claude tira da sua fala.",
+          "min": 2,
+          "max": 6,
+          "limite": 28,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que a pessoa deve fazer no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda palavra por palavra?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "sem legenda",
+          "avancada": true
+        }
+      ],
       "demo": "docs/demos/lista-em-barras-9x16.mp4",
       "quadro_de_conferencia": 4
     }
