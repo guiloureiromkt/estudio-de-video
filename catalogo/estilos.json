@@ -1318,6 +1318,69 @@
       ]
     },
     {
+      "id": "fundo-trocado",
+      "nome": "Fundo trocado",
+      "grupo": "na-tela",
+      "serve": "Uma imagem sua vira o fundo inteiro e você aparece na frente dela, com a legenda numa caixa escura.",
+      "roteiro": "moldura",
+      "pele": {
+        "cena": "fundo"
+      },
+      "demo": "docs/demos/fundo-trocado-9x16.mp4",
+      "quadro_de_conferencia": 3.2,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação? Se o recorte de fundo estiver instalado, você sai solto do fundo. Sem ele, aparece numa moldura.",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "fundo",
+          "tipo": "arquivo",
+          "rotulo": "Imagem de fundo",
+          "pergunta": "Qual imagem vira o fundo?",
+          "pasta": "apoio",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        }
+      ]
+    },
+    {
       "id": "so-letra",
       "nome": "Só letra",
       "grupo": "sem-gravar",
