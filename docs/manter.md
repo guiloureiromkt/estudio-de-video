@@ -25,7 +25,7 @@ Um pacote público de três skills. A parte dos estilos tem dois motores, e os d
 
 ## Os testes
 
-Rodam da raiz do repositório. Os três últimos renderizam vídeo e instalam bibliotecas: rode fora de qualquer aplicativo pesado, um de cada vez.
+Rodam da raiz do repositório. Os três últimos renderizam vídeo e instalam bibliotecas: rode fora de qualquer aplicativo pesado, um de cada vez. Juntos eles ocupam uns 5 GB de espaço temporário enquanto rodam (cópias da pasta de trabalho, bibliotecas e o cache de quadros do HyperFrames). Em máquina onde o `/tmp` fica na memória, aponte `TMPDIR` para uma pasta do disco antes: `export TMPDIR=~/.cache/estudio-de-video-testes && mkdir -p $TMPDIR`.
 
 | Comando | O que prova |
 |---|---|

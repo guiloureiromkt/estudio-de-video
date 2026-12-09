@@ -21,7 +21,10 @@ const ok = (cond, msg) => { if (cond) console.log("  ok  ", msg); else { console
 const git = (...a) => execFileSync("git", ["-C", RAIZ, ...a], { encoding: "utf8", maxBuffer: 1 << 28 }).trim();
 const rodar = (cmd, args, cwd) => spawnSync(cmd, args, { cwd, encoding: "utf8", maxBuffer: 1 << 28 });
 
-const commit = git("log", "-S\"version\": \"1.2.0\"", "--format=%H", "-1", "--", ".claude-plugin/plugin.json");
+// O -S devolve os commits em que a linha da versão entrou ou saiu: vale o que ainda TEM a versão 1.2.0 no arquivo.
+// (Pegar o mais recente trazia o commit que trocou a versão, isto é, uma pasta já nova.)
+const commit = git("log", "-S\"version\": \"1.2.0\"", "--format=%H", "--", ".claude-plugin/plugin.json").split("\n").filter(Boolean)
+  .find((c) => /"version": "1\.2\.0"/.test(git("show", `${c}:.claude-plugin/plugin.json`)));
 if (!commit) { console.log("  FALHA não achei no histórico o commit da versão 1.2.0"); process.exit(1); }
 const base = path.join(os.tmpdir(), `estudio-de-video-1.2.0-${commit.slice(0, 7)}`);
 if (!fs.existsSync(path.join(base, "estudio/node_modules/remotion"))) {
@@ -35,6 +38,7 @@ if (!fs.existsSync(path.join(base, "estudio/node_modules/remotion"))) {
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "estudio-pasta-antiga-"));
 const pasta = path.join(temp, "estudio");
 fs.cpSync(path.join(base, "estudio"), pasta, { recursive: true, verbatimSymlinks: true });
+ok(!fs.existsSync(path.join(pasta, "cenas")) && !fs.existsSync(path.join(pasta, "node_modules/hyperframes")), "a pasta tirada do histórico é mesmo a da versão 1: sem cenas/ e sem o HyperFrames");
 
 // A pessoa trocou a cor da marca, guardou um arquivo dela em public/ e já tinha um vídeo em out/.
 const tema = path.join(pasta, "src/tema.ts");
@@ -79,5 +83,7 @@ ok(html.toLowerCase().includes(COR.toLowerCase()), "o estilo novo sai com a cor 
 const comTextura = rodar("node", ["cenas/montar.mjs", "recorte-que-conta", "--formato", "9x16", "--demo", "--saida", "out/novo-2"], pasta);
 ok(comTextura.status === 0, `um estilo que usa textura monta na pasta antiga${comTextura.status ? " (saiu com " + comTextura.status + "): " + (comTextura.stderr || comTextura.stdout).slice(-300) : ""}`);
 
+// Deu certo: a cópia de teste (uns 650 MB) sai do disco. Deu errado: fica, para olhar.
+if (!falhas) fs.rmSync(temp, { recursive: true, force: true });
 console.log(falhas ? `${falhas} problema(s). A pasta de teste ficou em ${temp}` : "pasta antiga: atualizada com o tema intacto");
 process.exit(falhas ? 1 : 0);

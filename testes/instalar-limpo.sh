@@ -39,6 +39,7 @@ for f in skills/estilos/SKILL.md skills/editar-video/SKILL.md skills/extrair-gra
 done
 echo "instalado em $RAIZ (HOME de teste: $CASA)"
 [ "${SO_INSTALAR:-}" = 1 ] && exit 0
+# As pastas de teste nascem em $TMPDIR (ou /tmp). Onde o /tmp fica na memória, aponte TMPDIR para o disco antes de rodar.
 
 # A pasta de trabalho, do zero, com os dois motores.
 falhou() { echo "FALHOU: $1"; exit 1; }
@@ -62,4 +63,5 @@ T2=$(date +%s)
 MB() { du -sm "$@" 2>/dev/null | awk '{s+=$1} END {print s+0}'; }
 echo "pasta de trabalho pronta em $((T1 - T0)) s; um vídeo e um quadro em mais $((T2 - T1)) s"
 echo "no disco: bibliotecas $(MB "$TRAB/estudio/node_modules") MB, navegador dos estilos $(MB "$HYPERFRAMES_CACHE_DIR") MB, total $(MB "$TRAB/estudio/node_modules" "$HYPERFRAMES_CACHE_DIR") MB"
-echo "instalação limpa: os dois motores fizeram vídeo ($TRAB)"
+# Deu certo: as duas pastas de teste (perto de 1,5 GB) saem do disco. MANTER=1 deixa as duas para olhar.
+if [ "${MANTER:-}" = 1 ]; then echo "instalação limpa: os dois motores fizeram vídeo ($TRAB)"; else cd / && rm -r -f "$CASA" "$TRAB"; echo "instalação limpa: os dois motores fizeram vídeo"; fi
