@@ -22,7 +22,7 @@ if (!FORMATOS[formato]) sair(`formato desconhecido: ${formato}. Use ${Object.key
 const cat = [path.join(AQUI, "estilos.json"), path.join(AQUI, "../../catalogo/estilos.json")].find((p) => fs.existsSync(p));
 const catalogo = JSON.parse(fs.readFileSync(cat, "utf8"));
 const estilo = catalogo.estilos.find((e) => e.id === id);
-if (!estilo) sair(`O estilo "${id}" não está no catálogo ${catalogo.versao} desta pasta. Atualize o pacote (claude plugin update video@estudio-de-video) e rode node cenas/atualizar-pasta.mjs.`);
+if (!estilo) sair(`O estilo "${id}" não está no catálogo ${catalogo.versao} desta pasta. Atualize o pacote (claude plugin update video@estudio-de-video) e peça ao Claude: "atualize a minha pasta do estúdio de vídeo".`);
 
 const roteiro = await import(`./roteiros/${estilo.roteiro}.mjs`);
 // O exemplo de um roteiro pode mudar com a pele (a gravação de exemplo recortada, por exemplo): aí ele vem como função.
