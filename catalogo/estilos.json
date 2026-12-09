@@ -1275,6 +1275,49 @@
       ]
     },
     {
+      "id": "recorte-no-branco",
+      "nome": "Recorte no branco",
+      "grupo": "na-tela",
+      "serve": "Você sobre um fundo claro, com a palavra mais forte de cada frase enorme em cima.",
+      "roteiro": "moldura",
+      "pele": {
+        "cena": "recorte"
+      },
+      "demo": "docs/demos/recorte-no-branco-9x16.mp4",
+      "quadro_de_conferencia": 3.2,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação? Se o recorte de fundo estiver instalado, você sai solto do fundo. Sem ele, aparece numa moldura.",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        }
+      ]
+    },
+    {
       "id": "so-letra",
       "nome": "Só letra",
       "grupo": "sem-gravar",
