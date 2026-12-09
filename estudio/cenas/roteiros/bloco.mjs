@@ -1,7 +1,7 @@
 // Roteiro "bloco": desenho feito de quadradinhos (pixel) e de cubos, com a frase por cima. Não precisa de gravação.
 // dados: { frases: [{texto, em?}], titulo, chamada, gravacao: {arquivo, duracao} | null }   (gravacao aqui é a narração: só o som entra)
 // pele:  { cena: "joguinho" | "foto" | "icones" | "cidade" }
-//   joguinho: céu, chão de tijolo e um boneco que pula num bloco a cada frase; a frase numa caixa de diálogo de jogo.
+//   joguinho: céu, chão listrado e um boneco que pula num bloco a cada frase; a frase numa caixa de diálogo de jogo.
 //   foto:     telas que se alternam, uma escura com um ícone em pixel e uma clara com um celular; a chamada fecha com a última palavra circulada.
 //   icones:   um ícone grande em pixel, o fundo trocando de cor e a frase digitada letra a letra; a chamada fecha num clarão.
 //   cidade:   uma cidade de cubos vista de cima, que sobe em grupos a cada frase, com um marcador na praça.
@@ -43,7 +43,7 @@ const DESENHOS = {
   boneco: ["..EEEE..", ".ECCCCE.", ".CECCEC.", ".CCCCCC.", "..SSSS..", ".SSSSSS.", "C.SSSS.C", "..SSSS..", "..E..E..", ".EE..EE."],
   nuvem: ["..CCC....", ".CCCCCC..", "CCCCCCCCC"],
   morro: [".....XXXX.....", "...XXXXXXXX...", "..XXXXXXXXXX..", ".XXXXXXXXXXXX.", "XXXXXXXXXXXXXX"],
-  duvida: [".XXX.", "X...X", "....X", "..XX.", "..X..", ".....", "..X.."],
+  miolo: [".....", ".XXX.", ".XXX.", ".XXX.", "....."],
   certo: ["......X", ".....X.", "X...X..", ".X.X...", "..X...."],
 };
 const ICONES = ["raio", "balao", "estrela", "alvo", "coracao", "chama"];
@@ -104,7 +104,7 @@ export function montar({ r, tema, pele, dados }) {
     corpo = `${[[-6, Z.y + Z.h * 0.25, 16], [W - 13, Z.y + Z.h * 0.62, 21], [W * 0.3, 10.6, 12]].map(([x, y, lw], i) => pixel("nuvem", { C }, `class="nuvem" id="n${i}" style="left:${px(x)};top:${px(y)};width:${px(lw)};height:${px(lw / 3)}"`)).join("")}
 ${pixel("morro", { X: S }, `class="morro" preserveAspectRatio="none" style="left:${px(W * 0.04)};top:${px(chaoY - 13)};width:${px(42)};height:${px(13.2)}"`)}${pixel("morro", { X: S }, `class="morro" preserveAspectRatio="none" style="left:${px(W * 0.62)};top:${px(chaoY - 8)};width:${px(30)};height:${px(8.2)}"`)}
 <div id="chao" style="top:${px(chaoY)};height:${px(chaoH)}"></div>
-${telas.map((_, j) => `<div class="bq" id="k${j}" style="left:${px(bx(j))};top:${px(by)};width:${px(bs)};height:${px(bs)}">${pixel("duvida", { X: E }, `class="q"`)}${pixel("certo", { X: sobre(S) }, `class="v"`)}</div>`).join("")}
+${telas.map((_, j) => `<div class="bq" id="k${j}" style="left:${px(bx(j))};top:${px(by)};width:${px(bs)};height:${px(bs)}">${pixel("miolo", { X: E }, `class="q"`)}${pixel("certo", { X: sobre(S) }, `class="v"`)}</div>`).join("")}
 ${pixel("boneco", { E, C, S }, `id="heroi" style="left:0;top:${px(chaoY - hs)};width:${px(hw)};height:${px(hs)}"`)}
 <div id="placar"><span>${T ? `<span data-conferir="titulo" style="font-size:${px(T.tam)}">${esc(T.linhas.join(" "))}</span>` : ""}</span><span id="fase" data-conferir="fase">${contador("f", fase)}</span></div>
 <div id="caixa" style="${ret(Z)}"></div>
@@ -112,9 +112,9 @@ ${frases(Z, medir, "fala")}
 ${Fim ? `<div class="fz fala fim" id="zc" style="${ret(Z)}"><div class="tx" data-conferir="chamada" style="font-size:${px(Fim.tam)}">${ln(Fim)}</div></div>` : ""}`;
     css = `#fundo { background:${P}; }
 .nuvem, .morro, #heroi { position:absolute; display:block; } .nuvem { opacity:.9; }
-#chao { position:absolute; left:0; width:100%; background-color:${E}; border-top:${px(1.6)} solid ${S}; background-image:linear-gradient(rgb(70,70,70) ${px(0.4)}, transparent ${px(0.4)}), linear-gradient(90deg, rgb(70,70,70) ${px(0.4)}, transparent ${px(0.4)}); background-size:${px(8)} ${px(4)}; }
+#chao { position:absolute; left:0; width:100%; background-color:${E}; border-top:${px(1.6)} solid ${S}; background-image:repeating-linear-gradient(135deg, rgb(52,52,52) 0 ${px(1.2)}, transparent ${px(1.2)} ${px(5)}); }
 .bq { position:absolute; background:${C}; box-shadow:inset 0 0 0 ${px(0.6)} ${E}, inset ${px(-1.2)} ${px(-1.2)} 0 ${px(0.6)} rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center; }
-.bq svg { width:52%; height:62%; display:block; } .bq .v { display:none; width:62%; height:46%; }
+.bq svg { width:52%; height:52%; display:block; } .bq .v { display:none; width:62%; height:46%; }
 #placar { position:absolute; left:${px(7)}; top:${px(6)}; width:${px(W - 14)}; display:flex; justify-content:space-between; align-items:center; color:${sobre(P)}; font-family:${MONO}; font-weight:700; font-size:${px(2.6)}; line-height:1.2; white-space:nowrap; } #fase span { display:none; }
 #caixa { position:absolute; background:${E}; box-shadow:inset 0 0 0 ${px(0.8)} ${E}, inset 0 0 0 ${px(1.5)} ${C}, ${px(1)} ${px(1)} 0 rgba(0,0,0,.35); }
 .fz { position:absolute; display:none; align-items:center; justify-content:flex-start; padding:0 ${px(4.5)}; }

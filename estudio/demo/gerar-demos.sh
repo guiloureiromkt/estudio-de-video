@@ -33,21 +33,24 @@ ffmpeg -nostdin -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 10 -q
 ffmpeg -nostdin -loglevel error -y -f lavfi -i anullsrc=r=44100:cl=mono -t 10 $P/papercraft/audio.wav
 
 # 3. "Seu rosto aqui": um boneco simples sobre um degradê, 8 s, no lugar do vídeo de quem fala.
+#    O zoom lento abre do centro (x e y), para o boneco não sair do lugar; a etiqueta é pequena para caber quando o estilo
+#    mostra só uma faixa estreita do vídeo.
 magick -size 1080x1080 gradient:"$PRINCIPAL"-"$ESCURO" \
   -fill "$CLARO" -draw 'circle 540,430 540,250' -draw 'ellipse 540,1010 330,300 180,360' \
-  ${FONTE:+-font "$FONTE"} -fill "$ESCURO" -pointsize 54 -gravity center -annotate +0+330 'seu vídeo aqui' \
+  ${FONTE:+-font "$FONTE"} -fill "$ESCURO" -pointsize 44 -gravity center -annotate +0+330 'seu vídeo aqui' \
   $P/demo/rosto.png
 ffmpeg -nostdin -loglevel error -y -loop 1 -i $P/demo/rosto.png -f lavfi -i anullsrc=r=44100:cl=mono \
-  -vf "zoompan=z='1+0.0008*on':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto.mp4
+  -vf "zoompan=z='1+0.0003*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto.mp4
 rm -f $P/demo/rosto.png
 
 # 3a. O mesmo boneco sobre fundo cinza, para os estilos em que o texto na cor da marca fica por cima do vídeo (roteiro fala).
+#     A etiqueta vai dentro da cabeça: é o lugar que as legendas e os títulos desses estilos deixam livre.
 magick -size 1080x1080 gradient:"#4A4A4A"-"$ESCURO" \
   -fill "$CINZA" -draw 'circle 540,430 540,250' -draw 'ellipse 540,1120 360,400 180,360' \
-  ${FONTE:+-font "$FONTE"} -fill "$ESCURO" -pointsize 54 -gravity center -annotate +0+370 'seu vídeo aqui' \
+  ${FONTE:+-font "$FONTE"} -fill "$ESCURO" -pointsize 40 -gravity center -annotate +0-110 'seu vídeo aqui' \
   $P/demo/rosto-neutro.png
 ffmpeg -nostdin -loglevel error -y -loop 1 -i $P/demo/rosto-neutro.png -f lavfi -i anullsrc=r=44100:cl=mono \
-  -vf "zoompan=z='1+0.0008*on':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto-neutro.mp4
+  -vf "zoompan=z='1+0.0003*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto-neutro.mp4
 rm -f $P/demo/rosto-neutro.png
 
 # 3c. O boneco já recortado, para os dois estilos que soltam a pessoa do fundo (roteiro moldura):

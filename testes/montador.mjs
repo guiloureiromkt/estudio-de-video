@@ -47,7 +47,7 @@ ok(recusa(montar("foto-por-cima", com("pontos", ["Um ponto só"])), "2 ou 3 pont
 ok(recusa(montar("figurinhas", com("enquete", { opcoes: ["só uma"], em: 3.8, ate: 5 })), "2 opções"), "enquete com uma opção só é recusada");
 
 // O que a pele não usa, o roteiro ignora: um pedido com destaque num estilo sem destaque monta do mesmo jeito.
-ok(montar("legenda-na-caixa").codigo === 0 && !/id="mc0"/.test(fs.readFileSync(path.join(SAIDA, "projeto/index.html"), "utf8")), "estilo sem destaque não põe destaque na tela");
+ok(montar("legenda-em-tarja").codigo === 0 && !/id="mc0"/.test(fs.readFileSync(path.join(SAIDA, "projeto/index.html"), "utf8")), "estilo sem destaque não põe destaque na tela");
 ok(/id="ap0"/.test(fs.readFileSync(path.join(SAIDA, "projeto/index.html"), "utf8")) === false, "estilo sem imagem de apoio não põe imagem na tela");
 
 // Famílias lista e letra: o que cada roteiro recusa.
@@ -119,8 +119,8 @@ ok(recusa(montar("ceu-de-noite", { ...exCena, chamada: "x".repeat(25) }), "mais 
 ok(recusa(montar("por-do-sol-neon", { ...exCena, frases: [{ texto: "Primeira", em: 2 }, { texto: "Segunda", em: 2.1 }], gravacao: { arquivo: "public/demo/rosto.mp4", duracao: 8 } }), "fora de hora"), "frase de cena que entra em cima da anterior é recusada");
 ok(montar("cidade-de-blocos").codigo === 0, "o exemplo de um estilo de bloco monta sem gravação e nada passa da borda");
 ok(recusa(montar("joguinho", { ...exBloco, frases: [{ texto: "x".repeat(33) }, { texto: "ok" }] }), "mais de 32 letras"), "frase de bloco acima do limite é recusada");
-ok(recusa(montar("pixel-e-foto", { ...exBloco, titulo: "x".repeat(41) }), "mais de 40 letras"), "título de bloco acima do limite é recusado");
-ok(montar("pixel-e-foto", { ...exBloco, chamada: "Comente" }).codigo === 0, "a chamada de uma palavra só monta no pixel e foto, sem a linha pequena");
+ok(recusa(montar("pixel-e-celular", { ...exBloco, titulo: "x".repeat(41) }), "mais de 40 letras"), "título de bloco acima do limite é recusado");
+ok(montar("pixel-e-celular", { ...exBloco, chamada: "Comente" }).codigo === 0, "a chamada de uma palavra só monta no pixel e celular, sem a linha pequena");
 ok(montar("sequencia").codigo === 0, "o exemplo da sequência monta sem gravação e nada passa da borda");
 ok(recusa(montar("sequencia", { ...exVitrine, frases: exVitrine.frases.slice(0, 2) }), "de 3 a 5 frases"), "sequência com duas frases é recusada");
 ok(recusa(montar("sequencia", { ...exVitrine, frases: Array.from({ length: 6 }, () => ({ texto: "Mais uma" })) }), "de 3 a 5 frases"), "sequência com seis frases é recusada");

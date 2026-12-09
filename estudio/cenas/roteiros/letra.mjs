@@ -49,7 +49,7 @@ const poligono = (raio) => `polygon(${Array.from({ length: 24 }, (_, k) => { con
 const FORMAS = [
   poligono(() => 48),                                                                   // círculo
   poligono((k, a) => 46 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)))),      // quadrado
-  poligono((k) => (k % 4 === 0 ? 50 : k % 2 === 0 ? 27 : 34)),                          // estrela de seis pontas
+  poligono((k) => (k % 3 === 0 ? 50 : 35)),                                             // selo de oito pontas
   poligono((k, a) => 34 / (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a))) * 1.38),      // losango
   poligono((k, a) => 30 / Math.max(Math.abs(Math.cos(a)) * 0.62, Math.abs(Math.sin(a)) * 1.5) * 0.98),   // barra deitada
 ];

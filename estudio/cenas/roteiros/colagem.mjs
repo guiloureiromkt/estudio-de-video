@@ -235,7 +235,7 @@ ${css}`;
 const EXEMPLOS = {
   revista: { titulo: "Antes de publicar", chamada: "Comente ROTEIRO", frases: ["Uma ideia só", "Abra pela dor", "Peça uma ação"] },
   conta: { titulo: "Desafio da caminhada", chamada: "Comente PASSOS", numero: "+120 mil", frases: ["Comece devagar", "Um pouco por dia", "passos no mês"] },
-  nanquim: { titulo: "Cena 5", chamada: "Comente ROTEIRO", frases: ["Toda ideia boa", "nasce pequena", "e pede pra sair"] },
+  nanquim: { titulo: "Rascunho", chamada: "Comente ROTEIRO", frases: ["Toda ideia boa", "nasce pequena", "e cresce no papel"] },
   cartaz: { titulo: "Caderno de ideias", chamada: "Só esta semana", frases: ["Cabe no bolso", "Folha que não mancha", "Capa que aguenta chuva"] },
 };
 export const demo = (pele) => { const e = EXEMPLOS[pele.cena] || EXEMPLOS.revista; return { ...e, frases: e.frases.map((texto) => ({ texto })) }; };

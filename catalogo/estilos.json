@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0-f",
+  "versao": "2.0.0-g",
   "data": "2026-12-09",
   "grupos": [
     {
@@ -870,10 +870,10 @@
       ]
     },
     {
-      "id": "legenda-na-caixa",
-      "nome": "Legenda na caixa",
+      "id": "legenda-em-tarja",
+      "nome": "Legenda em tarja",
       "grupo": "na-tela",
-      "serve": "Legenda numa caixa de cor colada ao texto, com a palavra-chave em itálico.",
+      "serve": "Legenda numa tarja de cor colada ao texto, com a palavra-chave em itálico.",
       "roteiro": "fala",
       "pele": {
         "titulo": "caixa",
@@ -891,7 +891,7 @@
         "apoio": null,
         "chamada": "topo"
       },
-      "demo": "docs/demos/legenda-na-caixa-9x16.mp4",
+      "demo": "docs/demos/legenda-em-tarja-9x16.mp4",
       "quadro_de_conferencia": 1.5,
       "perguntas": [
         {
@@ -2700,8 +2700,8 @@
       "quadro_de_conferencia": 6.6
     },
     {
-      "id": "pixel-e-foto",
-      "nome": "Pixel e foto",
+      "id": "pixel-e-celular",
+      "nome": "Pixel e celular",
       "grupo": "sem-gravar",
       "serve": "Uma tela escura com ícone em pixel se alterna com uma clara, com celular. No fim, uma palavra vem circulada.",
       "roteiro": "bloco",
@@ -2744,8 +2744,8 @@
           "obrigatoria": false
         }
       ],
-      "demo": "docs/demos/pixel-e-foto-9x16.mp4",
-      "quadro_de_conferencia": 6.6
+      "demo": "docs/demos/pixel-e-celular-9x16.mp4",
+      "quadro_de_conferencia": 4.0
     },
     {
       "id": "icones-em-pixel",

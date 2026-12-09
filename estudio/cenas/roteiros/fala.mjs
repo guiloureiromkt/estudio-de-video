@@ -54,8 +54,10 @@ export function montar({ r, tema, pele, dados }) {
     .filter((b) => !calam.some((c) => cruza(b, c)))
     .filter((b) => !(noTopo(b) && [titulo, chamada].some((c) => c && cruza(b, c))));
   const comForte = (txt, forte) => { const t = esc(txt), f = forte ? esc(forte) : ""; return f && t.includes(f) ? t.replace(f, `<b>${f}</b>`) : t; };
-  const sombra = `text-shadow:0 0 ${px(1.4)} rgba(0,0,0,.6), 0 ${px(0.3)} ${px(0.6)} rgba(0,0,0,.5)`;
-  const o = 0.17, contorno = `text-shadow:${[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].map(([x, y]) => `${px(x * o)} ${px(y * o)} 0 ${tema.escuro}`).join(", ")}, 0 0 ${px(1.2)} rgba(0,0,0,.5)`;
+  const sombra = `text-shadow:0 0 ${px(1.4)} rgba(0,0,0,.75), 0 ${px(0.3)} ${px(0.6)} rgba(0,0,0,.6), 0 0 ${px(3.5)} rgba(0,0,0,.35)`;
+  // Legenda inteira na cor da marca: o contorno é claro e a sombra escura, para ler sobre vídeo claro e sobre vídeo escuro.
+  const oc = 0.2, contornoClaro = `text-shadow:${[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].map(([x, y]) => `${px(x * oc)} ${px(y * oc)} 0 ${tema.claro}`).join(", ")}, 0 ${px(0.3)} ${px(1.2)} rgba(0,0,0,.7), 0 0 ${px(2.4)} rgba(0,0,0,.45)`;
+  const o = 0.24, contorno = `text-shadow:${[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].map(([x, y]) => `${px(x * o)} ${px(y * o)} 0 ${tema.escuro}`).join(", ")}, 0 0 ${px(1.2)} rgba(0,0,0,.5)`;
   const corDe = (nome) => (nome === "principal" ? tema.principal : nome === "escuro" ? tema.escuro : tema.claro);
   const direita = L.lado === "esquerda" ? W * (L.tipo === "etiqueta" ? 0.12 : 0.22) : lado;
 
@@ -132,12 +134,12 @@ img { display:block; }
 #titulo.torto b { color:inherit; }
 .lg { position:absolute; left:${px(lado)}; right:${px(direita)}; top:${px(H * L.y)}; transform:translateY(-50%); text-align:${L.lado === "esquerda" ? "left" : "center"}; font-family:${letra(tema, L.serifa)}; font-weight:${L.peso}; font-size:${px(L.tam)}; line-height:${L.tipo === "caixa" || L.tipo === "etiqueta" ? 1.5 : 1.14}; letter-spacing:${L.serifa ? "-0.015em" : "-0.005em"}; color:${corDe(L.cor)}; }
 .lg.topo { top:${px(H * 0.105)}; font-size:${px(Math.min(L.tam, 6.4))}; }
-.lg .in { overflow-wrap:anywhere; ${L.tipo === "caixa" || L.tipo === "etiqueta" ? "padding:0 .45em;" : ""} ${L.tipo === "contorno" ? contorno : L.tipo === "limpa" ? sombra : ""}; }
+.lg .in { overflow-wrap:anywhere; ${L.tipo === "caixa" || L.tipo === "etiqueta" ? "padding:0 .45em;" : ""} ${L.tipo === "contorno" ? (L.cor === "principal" ? contornoClaro : contorno) : L.tipo === "limpa" ? sombra : ""}; }
 ${L.tipo === "caixa" ? `.lg .tx { ${caixa(tema.principal, tema.claro)} }` : ""}
 ${L.tipo === "etiqueta" ? `.lg .tx { ${caixa(tema.claro, tema.escuro)} border-radius:${px(0.5)}; }` : ""}
 .lg b { font-weight:inherit; ${L.forte === "cor" ? `color:${tema.principal}; ${contorno};` : L.forte === "italico" ? `font-family:${letra(tema, true)}; font-style:italic; font-weight:300; font-size:1.08em;` : ""} }
 .mc { position:absolute; left:0; right:0; text-align:center; color:${tema.claro}; line-height:1; white-space:nowrap; }
-.mc.gigante { top:${px(H * 0.34)}; transform:translateY(-50%); font-family:${letra(tema, true)}; font-weight:300; text-transform:uppercase; letter-spacing:-0.03em; text-shadow:0 0 ${px(3)} rgba(0,0,0,.55), 0 ${px(0.4)} ${px(1)} rgba(0,0,0,.6); }
+.mc.gigante { top:${px(H * 0.34)}; transform:translateY(-50%); font-family:${letra(tema, true)}; font-weight:300; text-transform:uppercase; letter-spacing:-0.03em; text-shadow:0 0 ${px(3)} rgba(0,0,0,.6), 0 ${px(0.4)} ${px(1)} rgba(0,0,0,.65), 0 0 ${px(0.8)} rgba(0,0,0,.55); }
 .mc.gigante .cx { transform:scaleX(.8); }
 .mc.bloco { top:${px(H * 0.5)}; transform:translateY(-50%); font-weight:900; text-transform:uppercase; letter-spacing:-0.02em; ${sombra}; }
 .mc.bloco .cx { transform:scaleX(.82); }
