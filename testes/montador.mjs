@@ -110,5 +110,22 @@ ok(recusa(montar("cartaz-de-oferta", { ...(colagem("cartaz")), apoio: [{ arquivo
 ok(recusa(montar("recorte-de-revista", { ...(colagem("revista")), apoio: [{ arquivo: "public/capas/ilustra.png" }] }), "pasta apoio/"), "imagem para recortar fora da pasta apoio/ é recusada");
 ok(montar("recorte-de-revista", { ...(colagem("revista")), apoio: [{ arquivo: "public/demo/apoio-1.jpg" }] }).codigo === 0, "o recorte de revista aceita a imagem da pessoa no lugar da figura");
 
+// Famílias cena, bloco e vitrine: o que cada roteiro recusa.
+const exCena = (await import(path.join(EST, "cenas/roteiros/cena.mjs"))).demo, exBloco = (await import(path.join(EST, "cenas/roteiros/bloco.mjs"))).demo, exVitrine = (await import(path.join(EST, "cenas/roteiros/vitrine.mjs"))).demo;
+ok(montar("estrada").codigo === 0, "o exemplo de um estilo de cena monta sem gravação e nada passa da borda");
+ok(recusa(montar("estrada", { ...exCena, frases: [{ texto: "Uma só" }] }), "de 2 a 8 frases"), "cena com uma frase só é recusada");
+ok(recusa(montar("apresentador", { ...exCena, frases: [{ texto: "x".repeat(41) }, { texto: "ok" }] }), "mais de 40 letras"), "frase de cena acima do limite é recusada");
+ok(recusa(montar("ceu-de-noite", { ...exCena, chamada: "x".repeat(25) }), "mais de 24 letras"), "chamada de cena acima do limite é recusada");
+ok(recusa(montar("por-do-sol-neon", { ...exCena, frases: [{ texto: "Primeira", em: 2 }, { texto: "Segunda", em: 2.1 }], gravacao: { arquivo: "public/demo/rosto.mp4", duracao: 8 } }), "fora de hora"), "frase de cena que entra em cima da anterior é recusada");
+ok(montar("cidade-de-blocos").codigo === 0, "o exemplo de um estilo de bloco monta sem gravação e nada passa da borda");
+ok(recusa(montar("joguinho", { ...exBloco, frases: [{ texto: "x".repeat(33) }, { texto: "ok" }] }), "mais de 32 letras"), "frase de bloco acima do limite é recusada");
+ok(recusa(montar("pixel-e-foto", { ...exBloco, titulo: "x".repeat(41) }), "mais de 40 letras"), "título de bloco acima do limite é recusado");
+ok(montar("pixel-e-foto", { ...exBloco, chamada: "Comente" }).codigo === 0, "a chamada de uma palavra só monta no pixel e foto, sem a linha pequena");
+ok(montar("sequencia").codigo === 0, "o exemplo da sequência monta sem gravação e nada passa da borda");
+ok(recusa(montar("sequencia", { ...exVitrine, frases: exVitrine.frases.slice(0, 2) }), "de 3 a 5 frases"), "sequência com duas frases é recusada");
+ok(recusa(montar("sequencia", { ...exVitrine, frases: Array.from({ length: 6 }, () => ({ texto: "Mais uma" })) }), "de 3 a 5 frases"), "sequência com seis frases é recusada");
+ok(recusa(montar("sequencia", { ...exVitrine, titulo: "Um título" }), "não tem título"), "título na sequência, que não tem onde mostrar, é recusado");
+ok(montar("esferas-claras").codigo === 0, "a versão clara das esferas monta com o mesmo roteiro das escuras");
+
 console.log(falhas ? `${falhas} falha(s)` : "montador: tudo conferido");
 process.exit(falhas ? 1 : 0);

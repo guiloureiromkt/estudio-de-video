@@ -1,13 +1,13 @@
 // Roteiro "letra": só texto e formas em movimento, uma frase por tela. Não precisa de gravação.
 // dados: { frases: [{texto, em?}], titulo, chamada, gravacao: {arquivo, duracao} | null }   (gravacao aqui é a narração: só o som entra)
-// pele:  { cena: "palavras" | "formas" | "vidro" | "traco" | "morph" | "dobra" | "esferas" }
+// pele:  { cena: "palavras" | "formas" | "vidro" | "traco" | "morph" | "dobra" | "esferas", fundo?: "claro" }
 //   palavras: uma frase enorme por tela, em caixa alta; o fundo alterna três cores; o título entra em itálico com serifa.
 //   formas:   triângulo, círculo e quadrado num cartaz escuro sobre papel quadriculado; as formas trocam de lugar a cada frase.
 //   vidro:    cartão translúcido sobre manchas de cor desfocadas, com o número da frase e um botão em pílula que desliza.
 //   traco:    uma linha contínua se desenha sobre o escuro a cada frase; letras espaçadas e um ponto de cor.
 //   morph:    uma forma só, que se transforma a cada frase; o fundo alterna três cores.
 //   dobra:    fundo de cor com dobras de papel e marcas de corte; letra apertada; o título vira uma etiqueta carimbada.
-//   esferas:  fundo escuro e esferas brilhantes flutuando na frente de uma frase enorme.
+//   esferas:  fundo escuro e esferas brilhantes flutuando na frente de uma frase enorme. Com fundo "claro", o fundo é claro e as esferas são foscas.
 import { esc, gravacao, letra, moldura } from "../base.mjs";
 
 // O que o Claude preenche a partir do pedido, antes de montar.
@@ -84,6 +84,7 @@ export function montar({ r, tema, pele, dados }) {
   const cor = (j) => cena === "palavras" || cena === "morph" ? ciclo[j % 3]
     : cena === "dobra" ? (telas[j].tipo === "chamada" ? ciclo[0] : { fundo: tema.principal, tinta: tema.escuro, acento: tema.claro })
     : cena === "vidro" ? { fundo: tema.escuro, tinta: tema.claro, acento: tema.claro }
+    : cena === "esferas" && pele.fundo === "claro" ? { fundo: tema.claro, tinta: tema.escuro, acento: tema.principal }
     : { fundo: tema.escuro, tinta: tema.claro, acento: tema.principal };
 
   // Onde fica o texto (Z) e as peças de cada cena, em u.
@@ -193,7 +194,10 @@ ${dados.titulo ? `tl.fromTo("#etiqueta", {opacity:0, scale:1.3}, {opacity:1, sca
   } else {
     const bolas = [[-6, 0.7, 30], [58, 0.78, 22], [70, 0.14, 12], [12, 0.12, 8], [84, 0.5, 15], [36, 0.9, 10], [2, 0.36, 6]];
     pecas = `${cantos}${bolas.map(([x, y, d], k) => `<div class="bola" id="b${k}" style="z-index:${d >= 20 ? 1 : 3};left:${px(x / 100 * W)};top:${px(y * H - d / 2)};width:${px(d)};height:${px(d)}"></div>`).join("")}`;
-    css = `#fundo { background:${tema.escuro}; }
+    css = pele.fundo === "claro" ? `#fundo { background:${tema.claro}; }
+#cantos { color:${tema.cinza}; }
+.bola { position:absolute; border-radius:50%; background:radial-gradient(circle at 34% 28%, rgb(255,255,255) 0%, ${tema.claro} 34%, rgb(204,204,204) 78%, rgb(168,168,168) 100%); box-shadow:0 ${px(2)} ${px(4)} rgba(0,0,0,.22); }
+.bola:nth-child(3n) { background:radial-gradient(circle at 34% 28%, ${tema.claro} 0%, ${tema.principal} 38%, ${tema.principal} 70%, ${tema.escuro} 135%); }` : `#fundo { background:${tema.escuro}; }
 #cantos { color:${tema.cinza}; }
 .bola { position:absolute; border-radius:50%; background:radial-gradient(circle at 34% 28%, ${tema.claro} 0%, ${tema.principal} 20%, ${tema.escuro} 68%); box-shadow:inset ${px(-0.6)} ${px(-0.8)} ${px(2)} ${tema.principal}99, 0 ${px(1.5)} ${px(4)} rgba(0,0,0,.5); }`;
     anima = bolas.map(([, , d], k) => `tl.to("#b${k}", {x:${((k % 2 ? -1 : 1) * (3 + d / 6) * u).toFixed(0)}, y:${(-(6 + d / 2.5) * u).toFixed(0)}, duration:${duracao}, ease:"sine.inOut"}, 0);`).join("\n");
