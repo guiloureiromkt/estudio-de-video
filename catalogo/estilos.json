@@ -1088,6 +1088,61 @@
       ]
     },
     {
+      "id": "faixa-no-meio",
+      "nome": "Faixa no meio",
+      "grupo": "na-tela",
+      "serve": "Imagem em cima, você embaixo, e a legenda numa faixa escura entre os dois.",
+      "roteiro": "moldura",
+      "pele": {
+        "cena": "faixa"
+      },
+      "demo": "docs/demos/faixa-no-meio-9x16.mp4",
+      "quadro_de_conferencia": 2.4,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "apoio",
+          "tipo": "escolha",
+          "rotulo": "Imagens de apoio",
+          "pergunta": "Quer imagens na parte de cima, no trecho da fala que combina com cada uma?",
+          "opcoes": [
+            "usar as da pasta apoio/",
+            "sem imagens"
+          ],
+          "padrao": "usar as da pasta apoio/",
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        }
+      ]
+    },
+    {
       "id": "so-letra",
       "nome": "Só letra",
       "grupo": "sem-gravar",
