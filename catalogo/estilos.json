@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0-e",
+  "versao": "2.0.0-f",
   "data": "2026-12-09",
   "grupos": [
     {
@@ -1057,7 +1057,7 @@
           "id": "apoio",
           "tipo": "escolha",
           "rotulo": "Imagens de apoio",
-          "pergunta": "Quer imagens na parte de cima, no trecho da fala que combina com cada uma?",
+          "pergunta": "Quer imagens na parte de cima? Cada uma entra no trecho da fala que combina com ela.",
           "opcoes": [
             "usar as da pasta apoio/",
             "sem imagens"
@@ -1124,7 +1124,7 @@
           "id": "apoio",
           "tipo": "escolha",
           "rotulo": "Imagens de apoio",
-          "pergunta": "Quer imagens na parte de cima, no trecho da fala que combina com cada uma?",
+          "pergunta": "Quer imagens na parte de cima? Cada uma entra no trecho da fala que combina com ela.",
           "opcoes": [
             "usar as da pasta apoio/",
             "sem imagens"
@@ -1278,7 +1278,7 @@
       "id": "recorte-no-branco",
       "nome": "Recorte no branco",
       "grupo": "na-tela",
-      "serve": "Você sobre um fundo claro, com a palavra mais forte de cada frase enorme em cima.",
+      "serve": "Você sobre um fundo claro. A palavra mais forte de cada frase aparece enorme, em cima.",
       "roteiro": "moldura",
       "pele": {
         "cena": "recorte"
@@ -1290,7 +1290,7 @@
           "id": "gravacao",
           "tipo": "arquivo",
           "rotulo": "Gravação",
-          "pergunta": "Qual é o arquivo da sua gravação? Se o recorte de fundo estiver instalado, você sai solto do fundo. Sem ele, aparece numa moldura.",
+          "pergunta": "Qual é o arquivo da sua gravação? Com o recorte de fundo instalado, você aparece sem o fundo da gravação. Sem ele, aparece numa moldura.",
           "pasta": "gravacoes",
           "obrigatoria": true
         },
@@ -1333,7 +1333,7 @@
           "id": "gravacao",
           "tipo": "arquivo",
           "rotulo": "Gravação",
-          "pergunta": "Qual é o arquivo da sua gravação? Se o recorte de fundo estiver instalado, você sai solto do fundo. Sem ele, aparece numa moldura.",
+          "pergunta": "Qual é o arquivo da sua gravação? Com o recorte de fundo instalado, você aparece sem o fundo da gravação. Sem ele, aparece numa moldura.",
           "pasta": "gravacoes",
           "obrigatoria": true
         },
@@ -1775,7 +1775,7 @@
       "id": "painel-de-partidas",
       "nome": "Painel de partidas",
       "grupo": "sem-gravar",
-      "serve": "Quadro de aeroporto com letras que viram. Uma frase por fileira, e a última acende em cor.",
+      "serve": "Quadro de aeroporto com letras que viram. Uma frase por fileira, e a última acende na cor da sua marca.",
       "roteiro": "objeto",
       "pele": {
         "cena": "painel"
@@ -1967,7 +1967,7 @@
       "id": "tela-de-ficcao",
       "nome": "Tela de ficção",
       "grupo": "sem-gravar",
-      "serve": "Painel de filme de ficção, com anéis girando e um número grande no centro.",
+      "serve": "Painel de filme de ficção. Os anéis giram em volta do número da frase, e a frase aparece embaixo, numa caixa.",
       "roteiro": "objeto",
       "pele": {
         "cena": "ficcao"
@@ -2015,7 +2015,7 @@
       "id": "diagrama",
       "nome": "Diagrama",
       "grupo": "sem-gravar",
-      "serve": "Caixas ligadas por linhas em volta do título, sobre fundo escuro.",
+      "serve": "Cada frase entra numa caixa ligada ao título por uma linha, sobre fundo escuro.",
       "roteiro": "objeto",
       "pele": {
         "cena": "diagrama"
@@ -2111,7 +2111,7 @@
       "id": "computador-antigo",
       "nome": "Computador antigo",
       "grupo": "sem-gravar",
-      "serve": "Céu e colina de computador antigo, letra de efeito e uma janela onde um desenho se faz.",
+      "serve": "A frase vem em letra de efeito sobre o céu de um computador antigo, e uma janela desenha uma figura.",
       "roteiro": "objeto",
       "pele": {
         "cena": "antigo"
@@ -2159,7 +2159,7 @@
       "id": "etiquetas",
       "nome": "Etiquetas",
       "grupo": "sem-gravar",
-      "serve": "Um celular com contorno de adesivo, a primeira frase gigante e as outras coladas como etiquetas.",
+      "serve": "A primeira frase vem gigante, ao lado de um celular com cara de adesivo. As outras entram como etiquetas.",
       "roteiro": "objeto",
       "pele": {
         "cena": "etiquetas"
@@ -2207,7 +2207,7 @@
       "id": "recorte-de-revista",
       "nome": "Recorte de revista",
       "grupo": "sem-gravar",
-      "serve": "Uma figura recortada em retícula, um círculo de cor atrás e a frase em letras de bilhete de revista.",
+      "serve": "Uma figura impressa em pontinhos, como em jornal, e a frase em letras recortadas de revista.",
       "roteiro": "colagem",
       "pele": {
         "cena": "revista"
@@ -2263,7 +2263,7 @@
       "id": "recorte-que-conta",
       "nome": "Recorte que conta",
       "grupo": "sem-gravar",
-      "serve": "Uma moeda em retícula, frase enorme e um número que conta até o valor. O fundo alterna três cores.",
+      "serve": "A frase vem enorme ao lado de uma moeda, e um número sobe contando até o valor que você escolher.",
       "roteiro": "colagem",
       "pele": {
         "cena": "conta"
@@ -2319,7 +2319,7 @@
       "id": "nanquim",
       "nome": "Nanquim",
       "grupo": "sem-gravar",
-      "serve": "Traço de nanquim que se desenha no papel, mancha de aquarela e letra de quadrinho.",
+      "serve": "Um desenho a nanquim se faz no papel a cada frase, com mancha de aquarela e letra de quadrinho.",
       "roteiro": "colagem",
       "pele": {
         "cena": "nanquim"
@@ -2367,7 +2367,7 @@
       "id": "cartaz-de-oferta",
       "nome": "Cartaz de oferta",
       "grupo": "sem-gravar",
-      "serve": "Fundo com raios, o nome do que você oferece em destaque e cada vantagem numa faixa.",
+      "serve": "O nome do que você oferece vem em destaque sobre um fundo de raios, e cada vantagem entra numa faixa.",
       "roteiro": "colagem",
       "pele": {
         "cena": "cartaz"
