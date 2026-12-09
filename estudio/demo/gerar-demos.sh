@@ -50,6 +50,29 @@ ffmpeg -nostdin -loglevel error -y -loop 1 -i $P/demo/rosto-neutro.png -f lavfi 
   -vf "zoompan=z='1+0.0008*on':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto-neutro.mp4
 rm -f $P/demo/rosto-neutro.png
 
+# 3c. O boneco já recortado, para os dois estilos que soltam a pessoa do fundo (roteiro moldura):
+#     sobre a cor clara do tema (estilo de fundo claro) e sobre uma imagem de formas (estilo de fundo trocado, em pé e deitado).
+APOIO=$(cor apoio)
+magick -size 1080x1080 xc:"$CLARO" \
+  -fill "$APOIO" -draw 'circle 540,430 540,250' -draw 'ellipse 540,1120 360,400 180,360' \
+  ${FONTE:+-font "$FONTE"} -fill "$CLARO" -pointsize 54 -gravity center -annotate +0+370 'seu vídeo aqui' \
+  $P/demo/rosto-recortado.png
+magick -size 1080x1920 gradient:"$SECUNDARIA"-"$ESCURO" \
+  -fill "$PRINCIPAL" -draw 'circle 250,420 250,160' -fill "$CLARO" -draw 'polygon 700,180 1010,760 390,760' \
+  -fill "$APOIO" -draw 'circle 540,1150 540,900' -draw 'ellipse 540,2040 470,640 180,360' \
+  ${FONTE:+-font "$FONTE"} -fill "$CLARO" -pointsize 60 -gravity center -annotate +0+700 'seu vídeo aqui' \
+  $P/demo/rosto-sobre-fundo.png
+magick -size 1920x1080 gradient:"$SECUNDARIA"-"$ESCURO" \
+  -fill "$PRINCIPAL" -draw 'circle 380,330 380,90' -fill "$CLARO" -draw 'polygon 1500,90 1790,620 1210,620' \
+  -fill "$APOIO" -draw 'circle 960,560 960,380' -draw 'ellipse 960,1180 400,440 180,360' \
+  ${FONTE:+-font "$FONTE"} -fill "$CLARO" -pointsize 54 -gravity center -annotate +0+420 'seu vídeo aqui' \
+  $P/demo/rosto-sobre-fundo-deitado.png
+for n in rosto-recortado rosto-sobre-fundo rosto-sobre-fundo-deitado; do
+  ffmpeg -nostdin -loglevel error -y -loop 1 -i $P/demo/$n.png -f lavfi -i anullsrc=r=44100:cl=mono \
+    -vf "format=yuv420p" -r 30 -t 8 -c:v libx264 -c:a aac -shortest $P/demo/$n.mp4
+  rm -f $P/demo/$n.png
+done
+
 # 3b. Três imagens de apoio de exemplo, só de formas, para os estilos que cobrem a fala com imagem (roteiro fala).
 for n in 1 2 3; do
   case $n in

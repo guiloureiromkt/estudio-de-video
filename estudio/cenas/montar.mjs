@@ -25,7 +25,9 @@ const estilo = catalogo.estilos.find((e) => e.id === id);
 if (!estilo) sair(`O estilo "${id}" não está no catálogo ${catalogo.versao} desta pasta. Atualize o pacote (claude plugin update video@estudio-de-video) e rode node cenas/atualizar-pasta.mjs.`);
 
 const roteiro = await import(`./roteiros/${estilo.roteiro}.mjs`);
-const dados = process.argv.includes("--demo") ? roteiro.demo : process.argv.includes("--aperto") ? roteiro.aperto : JSON.parse(fs.readFileSync(arg("dados"), "utf8"));
+// O exemplo de um roteiro pode mudar com a pele (a gravação de exemplo recortada, por exemplo): aí ele vem como função.
+const exemplo = (x) => (typeof x === "function" ? x(estilo.pele, formato) : x);
+const dados = process.argv.includes("--demo") ? exemplo(roteiro.demo) : process.argv.includes("--aperto") ? exemplo(roteiro.aperto) : JSON.parse(fs.readFileSync(arg("dados"), "utf8"));
 const r = regua(formato), tema = lerTema();
 let feito;
 try { feito = roteiro.montar({ r, tema, pele: estilo.pele, dados }); } catch (e) { sair(`Não deu para montar ${id}: ${e.message}`); }
@@ -73,4 +75,5 @@ if (chrome) {
 fs.writeFileSync(path.join(saida, "fora-do-quadro.json"), JSON.stringify(fora));
 if (fora === null) console.log("ATENÇÃO: a conferência de borda não rodou (não achei o Chrome). Olhe um quadro do vídeo antes de entregar.");
 console.log(`${id} ${formato}: projeto em ${saida} (${feito.duracao}s)`);
+(feito.avisos || []).forEach((x) => console.log(`ATENÇÃO: ${x}`));
 if (fora && fora.length) sair(`FORA DO QUADRO: ${fora.join(", ")}. Encurte esses textos e monte de novo.`, 3);
