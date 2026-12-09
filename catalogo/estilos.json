@@ -2842,6 +2842,46 @@
       ],
       "demo": "docs/demos/cidade-de-blocos-9x16.mp4",
       "quadro_de_conferencia": 6.6
+    },
+    {
+      "id": "sequencia",
+      "nome": "Sequência",
+      "grupo": "sem-gravar",
+      "serve": "Cada frase aparece com uma cara diferente: letra gigante, painel escuro, cartão colorido, cartaz e planta.",
+      "roteiro": "vitrine",
+      "pele": {
+        "cena": "sequencia"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 3,
+          "max": 5,
+          "limite": 32,
+          "obrigatoria": true
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase entra uns 2 segundos depois da anterior.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/sequencia-9x16.mp4",
+      "quadro_de_conferencia": 3.9
     }
   ]
 }
