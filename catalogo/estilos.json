@@ -71,6 +71,60 @@
       "quadro_de_conferencia": 5
     },
     {
+      "id": "lista-sem-rosto",
+      "nome": "Lista sem rosto",
+      "grupo": "listas",
+      "serve": "Só a sua voz: o item da vez ganha marca-texto e depois é riscado, sobre fundo claro.",
+      "roteiro": "lista",
+      "pele": {
+        "cena": "papel",
+        "numero": "numero"
+      },
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação? Deste estilo só a voz entra.",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "itens",
+          "tipo": "linhas",
+          "rotulo": "Itens",
+          "pergunta": "Quais são os itens da lista? Em branco, o Claude tira da sua fala.",
+          "min": 2,
+          "max": 6,
+          "limite": 28,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/lista-sem-rosto-9x16.mp4",
+      "quadro_de_conferencia": 5
+    },
+    {
       "id": "palavra-gigante",
       "nome": "Palavra gigante",
       "grupo": "na-tela",
