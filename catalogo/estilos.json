@@ -420,6 +420,87 @@
           "avancada": true
         }
       ]
+    },
+    {
+      "id": "foto-por-cima",
+      "nome": "Foto por cima",
+      "grupo": "na-tela",
+      "serve": "Cada imagem cai como uma foto por cima de você; o fim resume a fala em três pontos.",
+      "roteiro": "fala",
+      "pele": {
+        "titulo": "forte",
+        "legenda": {
+          "tipo": "contorno",
+          "serifa": false,
+          "peso": 700,
+          "tam": 5.2,
+          "y": 0.82,
+          "lado": "centro",
+          "cor": "principal",
+          "forte": "nenhum"
+        },
+        "marco": null,
+        "apoio": "foto",
+        "fecho": "pilulas",
+        "chamada": "topo"
+      },
+      "demo": "docs/demos/foto-por-cima-9x16.mp4",
+      "quadro_de_conferencia": 3.0,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "apoio",
+          "tipo": "escolha",
+          "rotulo": "Imagens de apoio",
+          "pergunta": "Quer imagens cobrindo trechos da sua fala?",
+          "opcoes": [
+            "sem imagens",
+            "usar as da pasta apoio/"
+          ],
+          "padrao": "sem imagens",
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        }
+      ]
     }
   ]
 }
