@@ -91,5 +91,24 @@ ok(recusa(recortar(["public/demo/rosto-neutro.mp4"]), "--sobre"), "recorte sem d
 const semBr = recortar(["public/demo/rosto-neutro.mp4", "--sobre", "claro"], semFerramenta);
 ok(semBr.codigo === 4 && semBr.texto.includes("pip install backgroundremover") && semBr.texto.includes("moldura"), "recorte sem a ferramenta instalada para, diz como instalar e que o estilo sai numa moldura");
 
+// Famílias objeto e colagem: o que cada roteiro recusa, e as texturas que o montador leva junto.
+const objeto = (await import(path.join(EST, "cenas/roteiros/objeto.mjs"))).demo;
+const exemploDeColagem = (await import(path.join(EST, "cenas/roteiros/colagem.mjs"))).demo, colagem = (cena) => exemploDeColagem({ cena });
+ok(montar("painel-de-partidas").codigo === 0, "o exemplo de um estilo de objeto monta sem gravação e nada passa da borda");
+ok(recusa(montar("cupom", { ...objeto, frases: [{ texto: "Uma só" }] }), "de 2 a 8 frases"), "objeto com uma frase só é recusado");
+ok(recusa(montar("cupom", { ...objeto, frases: [{ texto: "x".repeat(33) }, { texto: "ok" }] }), "mais de 32 letras"), "frase de objeto acima do limite é recusada");
+ok(recusa(montar("planta", { ...objeto, titulo: "x".repeat(41) }), "mais de 40 letras"), "título de objeto acima do limite é recusado");
+ok(recusa(montar("diagrama", { ...objeto, frases: [{ texto: "Primeira", em: 2 }, { texto: "Segunda", em: 2.1 }], gravacao: { arquivo: "public/demo/rosto.mp4", duracao: 8 } }), "fora de hora"), "frase de objeto que entra em cima da anterior é recusada");
+["papel.jpg", "figura.png"].forEach((t) => fs.rmSync(path.join(SAIDA, "projeto/assets", t), { force: true }));   // sobra de uma rodada anterior não pode fazer o teste passar
+const revista = montar("recorte-de-revista");
+ok(revista.codigo === 0 && ["papel.jpg", "figura.png"].every((t) => fs.existsSync(path.join(SAIDA, "projeto/assets", t))), "o recorte de revista monta e leva o papel e a figura do pacote para dentro do projeto");
+ok(recusa(montar("nanquim", { ...(colagem("nanquim")), frases: [{ texto: "x".repeat(29) }, { texto: "ok" }] }), "mais de 28 letras"), "frase de colagem acima do limite é recusada");
+ok(recusa(montar("nanquim", { ...(colagem("nanquim")), numero: "+120 mil" }), "só existe no estilo recorte que conta"), "número que conta fora do estilo que conta é recusado");
+ok(recusa(montar("recorte-que-conta", { ...(colagem("conta")), numero: "muitos" }), "precisa ter um número"), "número que conta sem número nenhum é recusado");
+ok(recusa(montar("recorte-que-conta", { ...(colagem("conta")), numero: "R$ 1.250.000,00" }), "mais de 12 letras"), "número que conta comprido demais é recusado");
+ok(recusa(montar("cartaz-de-oferta", { ...(colagem("cartaz")), apoio: [{ arquivo: "public/demo/apoio-1.jpg" }] }), "só existe no estilo recorte de revista"), "imagem para recortar fora do recorte de revista é recusada");
+ok(recusa(montar("recorte-de-revista", { ...(colagem("revista")), apoio: [{ arquivo: "public/capas/ilustra.png" }] }), "pasta apoio/"), "imagem para recortar fora da pasta apoio/ é recusada");
+ok(montar("recorte-de-revista", { ...(colagem("revista")), apoio: [{ arquivo: "public/demo/apoio-1.jpg" }] }).codigo === 0, "o recorte de revista aceita a imagem da pessoa no lugar da figura");
+
 console.log(falhas ? `${falhas} falha(s)` : "montador: tudo conferido");
 process.exit(falhas ? 1 : 0);

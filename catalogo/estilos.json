@@ -2362,6 +2362,54 @@
       ],
       "demo": "docs/demos/nanquim-9x16.mp4",
       "quadro_de_conferencia": 6.6
+    },
+    {
+      "id": "cartaz-de-oferta",
+      "nome": "Cartaz de oferta",
+      "grupo": "sem-gravar",
+      "serve": "Fundo com raios, o nome do que você oferece em destaque e cada vantagem numa faixa.",
+      "roteiro": "colagem",
+      "pele": {
+        "cena": "cartaz"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as vantagens, uma por linha?",
+          "min": 2,
+          "max": 8,
+          "limite": 28,
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Qual é o nome do que você oferece?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase fica uns 2 segundos na tela.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/cartaz-de-oferta-9x16.mp4",
+      "quadro_de_conferencia": 6.6
     }
   ]
 }
