@@ -50,5 +50,19 @@ ok(recusa(montar("figurinhas", com("enquete", { opcoes: ["só uma"], em: 3.8, at
 ok(montar("legenda-na-caixa").codigo === 0 && !/id="mc0"/.test(fs.readFileSync(path.join(SAIDA, "projeto/index.html"), "utf8")), "estilo sem destaque não põe destaque na tela");
 ok(/id="ap0"/.test(fs.readFileSync(path.join(SAIDA, "projeto/index.html"), "utf8")) === false, "estilo sem imagem de apoio não põe imagem na tela");
 
+// Famílias lista e letra: o que cada roteiro recusa.
+const lista = (await import(path.join(EST, "cenas/roteiros/lista.mjs"))).demo;
+const frases = (await import(path.join(EST, "cenas/roteiros/letra.mjs"))).demo;
+ok(montar("caderno").codigo === 0, "o exemplo de um estilo de lista em cartão monta e nada passa da borda");
+ok(recusa(montar("caderno", { ...lista, gravacao: null }), "pede a sua gravação"), "estilo de lista em cartão sem gravação é recusado");
+ok(recusa(montar("caderno", { ...lista, itens: [lista.itens[0]] }), "de 2 a 6 itens"), "lista com um item só é recusada");
+ok(recusa(montar("caderno", { ...lista, gravacao: { arquivo: "public/capas/ilustra.png", duracao: 6 } }), "pasta gravacoes/"), "gravação da lista fora da pasta gravacoes/ é recusada");
+ok(montar("so-letra").codigo === 0, "o exemplo de um estilo de letra monta sem gravação e nada passa da borda");
+ok(recusa(montar("so-letra", { ...frases, frases: [{ texto: "Uma só" }] }), "de 2 a 8 frases"), "uma frase só é recusada");
+ok(recusa(montar("so-letra", { ...frases, frases: [{ texto: "x".repeat(41) }, { texto: "ok" }] }), "mais de 40 letras"), "frase acima do limite é recusada");
+ok(recusa(montar("so-letra", { ...frases, chamada: "x".repeat(25) }), "mais de 24 letras"), "chamada acima do limite é recusada");
+ok(recusa(montar("so-letra", { ...frases, frases: [{ texto: "Primeira", em: 2 }, { texto: "Segunda", em: 2.1 }], gravacao: { arquivo: "public/demo/rosto.mp4", duracao: 8 } }), "fora de hora"), "frase que entra em cima da anterior é recusada");
+ok(recusa(montar("so-letra", { ...frases, gravacao: { arquivo: "../docs/galeria/Capa-9x16.png", duracao: 12 } }), "pasta gravacoes/"), "narração fora da pasta gravacoes/ é recusada");
+
 console.log(falhas ? `${falhas} falha(s)` : "montador: tudo conferido");
 process.exit(falhas ? 1 : 0);

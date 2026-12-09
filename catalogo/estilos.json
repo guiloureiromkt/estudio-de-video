@@ -1307,6 +1307,54 @@
       ],
       "demo": "docs/demos/papel-dobrado-9x16.mp4",
       "quadro_de_conferencia": 4.6
+    },
+    {
+      "id": "esferas",
+      "nome": "Esferas",
+      "grupo": "sem-gravar",
+      "serve": "Fundo escuro e esferas brilhantes flutuando na frente de uma frase enorme.",
+      "roteiro": "letra",
+      "pele": {
+        "cena": "esferas"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 2,
+          "max": 8,
+          "limite": 40,
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Quer um título antes das frases?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase fica uns 2 segundos na tela.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/esferas-9x16.mp4",
+      "quadro_de_conferencia": 4.6
     }
   ]
 }
