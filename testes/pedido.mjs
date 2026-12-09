@@ -38,6 +38,8 @@ const soTexto = montarPedido("2.0.0-a", { id: "letra-cheia", perguntas: [{ id: "
 ok(!/gravacoes\//.test(soTexto) && /Frase: Uma frase/.test(soTexto), "estilo só com texto não fala de gravação");
 ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, gravacao: "../../etc/passwd" })), "nome de arquivo com caminho é recusado");
 ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, gravacao: "" })), "resposta obrigatória vazia é recusada");
+ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, gravacao: "a".repeat(121) + ".mp4" })), "nome de arquivo com mais de 120 letras é recusado");
+ok(recusa(() => lerPedido(texto.replace("gravacoes/minha fala.mp4", "gravacoes/" + "a".repeat(121) + ".mp4"), estilo)), "pedido colado com nome de arquivo gigante é recusado na leitura");
 ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, formato: "3x4" })), "formato fora dos quatro é recusado");
 ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, itens: "Só um" })), "lista com menos linhas que o mínimo é recusada");
 ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, itens: "Um\nUma linha com muito mais de vinte e oito letras" })), "linha acima do limite é recusada");

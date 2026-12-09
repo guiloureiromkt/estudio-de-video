@@ -25,6 +25,7 @@
       if (!v) { if (p.obrigatoria) throw erro(p, p.rotulo + ": falta responder."); return; }
       if (p.tipo === "arquivo") {
         if (/[\/\\]|^\./.test(v)) throw erro(p, "Escreva só o nome do arquivo, sem pasta.");
+        if (v.length > 120) throw erro(p, p.rotulo + ": o nome do arquivo tem até 120 letras.");
         v = p.pasta + "/" + v; if (p.pasta === "gravacoes") temGravacao = true;
       }
       if (p.tipo === "escolha" && p.opcoes.indexOf(v) < 0 && !p.aceita_texto) throw erro(p, p.rotulo + ": escolha uma das opções.");
@@ -54,6 +55,7 @@
       var v = porRotulo[p.rotulo];
       // quem lê não confia em quem escreveu: o pedido chega colado, e pode ter sido alterado no caminho
       if (p.tipo === "arquivo" && (typeof v !== "string" || v.indexOf(p.pasta + "/") !== 0 || /[\/\\]|^\./.test(v.slice(p.pasta.length + 1)))) throw erro(p, p.rotulo + ": o arquivo precisa estar na pasta " + p.pasta + "/.");
+      if (p.tipo === "arquivo" && v.length > p.pasta.length + 121) throw erro(p, p.rotulo + ": o nome do arquivo tem até 120 letras.");
       saida.respostas[p.id] = v;
     });
     else saida.respostas = porRotulo;
