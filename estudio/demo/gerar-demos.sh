@@ -11,7 +11,7 @@ FONTE=$(fc-match -f '%{file}' 'DejaVu Sans:bold' 2>/dev/null || true)
 
 # As cores saem de src/tema.ts (bloco MARCA): rode de novo depois de trocar a marca e a mídia de exemplo vem nela.
 cor() { sed -n "/export const MARCA/,/};/s/^ *$1: *\"\(#[0-9A-Fa-f]\{6\}\)\".*/\1/p" src/tema.ts; }
-PRINCIPAL=$(cor principal); SECUNDARIA=$(cor secundaria); CLARO=$(cor claro); ESCURO=$(cor escuro)
+PRINCIPAL=$(cor principal); SECUNDARIA=$(cor secundaria); CLARO=$(cor claro); ESCURO=$(cor escuro); CINZA=$(cor cinza)
 for c in "$PRINCIPAL" "$SECUNDARIA" "$CLARO" "$ESCURO"; do
   [[ "$c" =~ ^#[0-9A-Fa-f]{6}$ ]] || { echo "não consegui ler as cores de MARCA em src/tema.ts"; exit 1; }
 done
@@ -40,6 +40,25 @@ magick -size 1080x1080 gradient:"$PRINCIPAL"-"$ESCURO" \
 ffmpeg -nostdin -loglevel error -y -loop 1 -i $P/demo/rosto.png -f lavfi -i anullsrc=r=44100:cl=mono \
   -vf "zoompan=z='1+0.0008*on':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto.mp4
 rm -f $P/demo/rosto.png
+
+# 3a. O mesmo boneco sobre fundo cinza, para os estilos em que o texto na cor da marca fica por cima do vídeo (roteiro fala).
+magick -size 1080x1080 gradient:"#4A4A4A"-"$ESCURO" \
+  -fill "$CINZA" -draw 'circle 540,430 540,250' -draw 'ellipse 540,1120 360,400 180,360' \
+  ${FONTE:+-font "$FONTE"} -fill "$ESCURO" -pointsize 54 -gravity center -annotate +0+370 'seu vídeo aqui' \
+  $P/demo/rosto-neutro.png
+ffmpeg -nostdin -loglevel error -y -loop 1 -i $P/demo/rosto-neutro.png -f lavfi -i anullsrc=r=44100:cl=mono \
+  -vf "zoompan=z='1+0.0008*on':d=240:s=1080x1080:fps=30,format=yuv420p" -t 8 -c:v libx264 -c:a aac -shortest $P/demo/rosto-neutro.mp4
+rm -f $P/demo/rosto-neutro.png
+
+# 3b. Três imagens de apoio de exemplo, só de formas, para os estilos que cobrem a fala com imagem (roteiro fala).
+for n in 1 2 3; do
+  case $n in
+    1) FUNDO="gradient:$SECUNDARIA-$ESCURO"; FORMA="circle 540,560 540,250" ;;
+    2) FUNDO="gradient:$CLARO-$CINZA";       FORMA="rectangle 240,330 840,930" ;;
+    3) FUNDO="gradient:$ESCURO-$PRINCIPAL";  FORMA="polygon 540,260 880,900 200,900" ;;
+  esac
+  magick -size 1080x1350 "$FUNDO" -fill "$CLARO" -draw "$FORMA" -quality 86 $P/demo/apoio-$n.jpg
+done
 
 # 4. A ilustração da capa: um boneco recortado sobre fundo amarelo (o letreiro vai em cima).
 magick -size 1080x1500 xc:'#FFCC02' \

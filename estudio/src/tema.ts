@@ -80,7 +80,9 @@ export const LEGENDA = {
 
 // Fonte: Inter (licença SIL Open Font License, livre para uso comercial), arquivo variável com todos os pesos.
 // SEM_NEGRITO_FALSO impede o navegador de engordar a letra por conta própria quando falta um peso.
-const FAMILIA = { titulo: "Inter", corpo: "Inter" };
+// A fonte com serifa (Fraunces, mesma licença) serve aos estilos de cena que pedem letra de revista. Os arquivos são
+// public/fontes/serifa.woff2 e serifa-italico.woff2: para trocar, ponha os seus com esses nomes e mude o nome abaixo.
+const FAMILIA = { titulo: "Inter", corpo: "Inter", serifa: "Fraunces" };
 export const FONT = {
   display: "'Inter', Arial, sans-serif",
   titulo: "'Inter', Arial, sans-serif",

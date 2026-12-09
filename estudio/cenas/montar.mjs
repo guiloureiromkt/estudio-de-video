@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { FORMATOS, lerTema, regua } from "./base.mjs";
+import { FORMATOS, arquivoDeApoio, lerTema, regua } from "./base.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const arg = (nome) => { const i = process.argv.indexOf(`--${nome}`); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -33,8 +33,18 @@ try { feito = roteiro.montar({ r, tema, pele: estilo.pele, dados }); } catch (e)
 fs.mkdirSync(path.join(saida, "assets"), { recursive: true });
 fs.copyFileSync(path.join(AQUI, "../node_modules/gsap/dist/gsap.min.js"), path.join(saida, "assets/gsap.min.js"));
 fs.copyFileSync(path.join(AQUI, "../public", tema.arquivoDaFonte), path.join(saida, "assets/fonte.woff2"));
+for (const f of ["serifa.woff2", "serifa-italico.woff2"]) if (fs.existsSync(path.join(AQUI, "../public/fontes", f))) fs.copyFileSync(path.join(AQUI, "../public/fontes", f), path.join(saida, "assets", f));
+const raiz = fs.realpathSync(path.resolve(AQUI, ".."));
+// As imagens de apoio, quando o estilo usa: só entram as de apoio/ (as da pessoa) ou de public/demo/ (as de exemplo).
+(dados.apoio || []).forEach((a, k) => {
+  const origem = path.resolve(raiz, String(a.arquivo));
+  if (!fs.existsSync(origem)) sair(`Não achei a imagem de apoio em ${origem}. As imagens precisam estar na pasta apoio/ desta pasta de trabalho.`);
+  const real = fs.realpathSync(origem);
+  if (!["apoio", "public/demo"].some((p) => real.startsWith(path.join(raiz, p) + path.sep))) sair(`A imagem de apoio precisa estar na pasta apoio/ desta pasta de trabalho. Recebi: ${a.arquivo}`);
+  let nome; try { nome = arquivoDeApoio(a, k); } catch (e) { sair(e.message); }
+  fs.copyFileSync(real, path.join(saida, nome));
+});
 if (dados.gravacao) {
-  const raiz = fs.realpathSync(path.resolve(AQUI, ".."));
   const origem = path.resolve(raiz, String(dados.gravacao.arquivo));
   if (!fs.existsSync(origem)) sair(`Não achei a gravação em ${origem}. O arquivo precisa estar na pasta gravacoes/ desta pasta de trabalho.`);
   // Só entra arquivo de gravacoes/ (o da pessoa) ou de public/demo/ (o exemplo). Um pedido adulterado não tira outro arquivo da máquina.
@@ -45,14 +55,17 @@ if (dados.gravacao) {
 fs.writeFileSync(path.join(saida, "index.html"), feito.html);
 fs.writeFileSync(path.join(saida, "meta.json"), JSON.stringify({ id: `${id}-${formato}`, name: `${id}-${formato}` }) + "\n");
 
-// Conferência de borda: abre o projeto num Chrome sem janela em três instantes e grava o que passou do quadro.
+// Conferência de borda: abre o projeto num Chrome sem janela, espera as fontes, e grava o que passou do quadro em três
+// instantes, ou nos instantes que o roteiro apontar (um roteiro em que o texto troca com a fala aponta um por texto).
 const CANDIDATOS = [process.env.CHROME_PATH, "google-chrome", "chromium", "chromium-browser", "chrome",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"].filter(Boolean);
 const chrome = CANDIDATOS.find((c) => { try { execFileSync(c, ["--version"], { stdio: "ignore" }); return true; } catch { return false; } });
 let fora = null;
 if (chrome) {
   const sonda = path.join(saida, "sonda.html");
-  fs.writeFileSync(sonda, feito.html.replace("</body>", `<script>document.title = JSON.stringify([...new Set([0.25, 0.6, 0.95].flatMap((p) => window.__foraDoQuadro(p * ${feito.duracao})))]);</script></body>`));
+  const instantes = feito.instantes || [0.25, 0.6, 0.95].map((p) => +(p * feito.duracao).toFixed(2));
+  fs.writeFileSync(sonda, feito.html.replace("</body>", `<script>(async () => { try { await Promise.all([...document.fonts].map((f) => f.load())); } catch (e) {}
+  document.title = JSON.stringify([...new Set(${JSON.stringify(instantes)}.flatMap((t) => window.__foraDoQuadro(t)))]); })();</script></body>`));
   const dom = execFileSync(chrome, ["--headless=new", "--disable-gpu", `--window-size=${r.w},${r.h}`, "--virtual-time-budget=3000", "--dump-dom", `file://${sonda}`], { stdio: ["ignore", "pipe", "ignore"] }).toString();
   fora = JSON.parse((dom.match(/<title>(.*?)<\/title>/) || [, "[]"])[1].replace(/&quot;/g, '"'));
   fs.unlinkSync(sonda);

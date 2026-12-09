@@ -18,7 +18,8 @@ export function lerTema() {
   };
   const familia = (t.match(/FAMILIA\s*=\s*\{\s*titulo:\s*"([^"]+)"/) || [, "Inter"])[1];
   const arquivo = (t.match(/staticFile\("(fontes\/[^"]+\.woff2)"\)/) || [, "fontes/inter.woff2"])[1];
-  return { principal: cor("principal"), secundaria: cor("secundaria"), claro: cor("claro"), escuro: cor("escuro"), cinza: cor("cinza"), familia, arquivoDaFonte: arquivo };
+  const serifa = (t.match(/FAMILIA\s*=\s*\{[^}]*serifa:\s*"([^"]+)"/) || [, null])[1];
+  return { principal: cor("principal"), secundaria: cor("secundaria"), claro: cor("claro"), escuro: cor("escuro"), cinza: cor("cinza"), familia, serifa, arquivoDaFonte: arquivo };
 }
 
 // A régua de todo estilo: u = 1% do lado menor. Toda medida de um roteiro sai de px(n).
@@ -39,6 +40,16 @@ export function ajustar(alturaCom, cabe, { max = 1.5, min = 0.6 } = {}) {
   return min;
 }
 
+// A família de letra de um elemento: a com serifa, quando o tema tem uma, ou a do tema.
+export const letra = (tema, serifa) => serifa && tema.serifa ? `"${tema.serifa}", Georgia, serif` : `"${tema.familia}", Arial, sans-serif`;
+
+// O nome que uma imagem de apoio ganha dentro do projeto montado (a cópia é feita pelo montar.mjs, na mesma ordem).
+export const arquivoDeApoio = (a, k) => {
+  const ext = path.extname(String(a.arquivo)).toLowerCase();
+  if (![".jpg", ".jpeg", ".png", ".webp"].includes(ext)) throw new Error(`a imagem de apoio precisa ser jpg, png ou webp: ${a.arquivo}`);
+  return `assets/apoio-${k + 1}${ext}`;
+};
+
 // Escapa texto vindo do pedido antes de pôr no HTML.
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -52,7 +63,9 @@ export const gravacao = (g, css) => g ? `<video id="rosto" class="clip" style="$
 export function moldura({ r, tema, duracao, estilo, corpo, animacao }) {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8" />
 <meta name="viewport" content="width=${r.w}, height=${r.h}" /><script src="assets/gsap.min.js"></script><style>
-@font-face { font-family: "${tema.familia}"; src: url("assets/fonte.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "${tema.familia}"; src: url("assets/fonte.woff2") format("woff2"); font-weight: 100 900; }${tema.serifa ? `
+@font-face { font-family: "${tema.serifa}"; src: url("assets/serifa.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "${tema.serifa}"; src: url("assets/serifa-italico.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }` : ""}
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:${r.w}px; height:${r.h}px; overflow:hidden; background:${tema.escuro}; font-family: "${tema.familia}", Arial, sans-serif; }
 ${estilo}
