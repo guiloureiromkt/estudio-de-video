@@ -20,11 +20,11 @@ const CENAS = ["palavras", "formas", "vidro", "traco", "morph", "dobra", "esfera
 
 // A largura de um texto em "alturas de letra": letra estreita, larga, número e maiúscula pesam diferente.
 const peso = (c, alta) => c === " " ? 0.3 : /[iIl1.,:;!'|íÍ]/.test(c) ? (alta ? 0.4 : 0.3) : /[mwMW@%]/.test(c) ? (alta ? 1.0 : 0.9) : /[0-9]/.test(c) ? 0.68 : alta || /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(c) ? 0.76 : 0.58;
-const largura = (s, alta) => [...(alta ? s.toUpperCase() : s)].reduce((t, c) => t + peso(c, alta), 0);
+export const largura = (s, alta) => [...(alta ? s.toUpperCase() : s)].reduce((t, c) => t + peso(c, alta), 0);
 
 // Quebra o texto em linhas e acha a maior letra que cabe na caixa (tudo em unidades u). As linhas saem prontas:
 // o navegador não decide quebra nenhuma, e o que a conta diz é o que aparece.
-function encaixar(texto, w, h, { alta = false, max = 30, min = 2.6, entre = 1, espaco = 0, fator = 1 } = {}) {
+export function encaixar(texto, w, h, { alta = false, max = 30, min = 2.6, entre = 1, espaco = 0, fator = 1 } = {}) {
   const palavras = String(texto).trim().split(/\s+/);
   const mede = (s) => (largura(s, alta) * fator + espaco * s.length);
   for (let tam = max; tam >= min - 1e-9; tam -= 0.2) {
@@ -41,7 +41,7 @@ function encaixar(texto, w, h, { alta = false, max = 30, min = 2.6, entre = 1, e
 }
 
 // A cor de texto que se lê sobre uma cor de fundo: escura sobre fundo claro, clara sobre fundo escuro.
-const luz = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const luz = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 
 // Uma forma de 24 pontos para o clip-path: todas têm o mesmo número de pontos, e por isso uma vira a outra.
 const poligono = (raio) => `polygon(${Array.from({ length: 24 }, (_, k) => { const a = (k / 24) * 2 * Math.PI - Math.PI / 2, d = raio(k, a);

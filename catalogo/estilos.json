@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0-d",
+  "versao": "2.0.0-e",
   "data": "2026-12-09",
   "grupos": [
     {
@@ -1770,6 +1770,54 @@
       ],
       "demo": "docs/demos/esferas-9x16.mp4",
       "quadro_de_conferencia": 4.6
+    },
+    {
+      "id": "painel-de-partidas",
+      "nome": "Painel de partidas",
+      "grupo": "sem-gravar",
+      "serve": "Quadro de aeroporto com letras que viram. Uma frase por fileira, e a última acende em cor.",
+      "roteiro": "objeto",
+      "pele": {
+        "cena": "painel"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 2,
+          "max": 8,
+          "limite": 32,
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Quer um título antes das frases?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase entra uns 2 segundos depois da anterior.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/painel-de-partidas-9x16.mp4",
+      "quadro_de_conferencia": 7.4
     }
   ]
 }
