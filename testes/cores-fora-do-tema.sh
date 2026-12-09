@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# Confere que nenhum molde tem cor da marca escrita dentro dele: toda cor com tom vem de src/tema.ts.
+# Confere que nenhum molde e nenhum roteiro de cena tem cor da marca escrita dentro dele: toda cor com tom vem de src/tema.ts.
 # Passa: cinza puro (#111, #FFFFFF, rgba(0,0,0,.3)), linha de comentário, e linha marcada "cor-da-referencia"
 # (o visual fiel ao criador de referência, como a skin "tudor" do FakeUI, que existe de propósito).
 # Uso: bash testes/cores-fora-do-tema.sh             (o estúdio do plugin)
 #      bash testes/cores-fora-do-tema.sh ./estudio   (a cópia do estúdio no seu projeto)
 PASTA=${1:-"$(dirname "$0")/../estudio"}
-cd "$PASTA/src" || { echo "FALHOU: não achei $PASTA/src"; exit 1; }
+cd "$PASTA" || { echo "FALHOU: não achei $PASTA"; exit 1; }
+[ -d src ] || { echo "FALHOU: não achei $PASTA/src"; exit 1; }
 python3 - <<'PY'
 import re, pathlib, sys
 ruins = []
-for f in sorted(pathlib.Path(".").rglob("*.ts*")):
+# os moldes em Remotion (src/) e os roteiros de cena em HyperFrames (cenas/)
+arquivos = sorted(pathlib.Path("src").rglob("*.ts*")) + sorted(pathlib.Path("cenas").rglob("*.mjs"))
+for f in arquivos:
     if f.name == "tema.ts":
         continue
     for n, linha in enumerate(f.read_text().split("\n"), 1):
