@@ -56,7 +56,8 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 // A gravação da pessoa, quando o estilo usa. O som sai dela.
 export const gravacao = (g, css) => g ? `<video id="rosto" class="clip" style="${css}" src="assets/base.mp4" data-start="0" data-duration="${g.duracao}" data-track-index="0" playsinline data-has-audio="true"></video>` : "";
 
-// A moldura comum: página do tamanho do formato, a animação registrada como o HyperFrames espera,
+// A moldura comum: página do tamanho do formato (o quadro, #root, é a referência de tudo que é posicionado: a janela
+// do navegador que confere a borda pode ser menor que o quadro), a animação registrada como o HyperFrames espera,
 // e a conferência de borda, que acusa três coisas: elemento com data-conferir que passa do quadro (ou cujo texto vaza
 // da própria caixa); caixa com data-caixa cujo conteúdo não coube nela; e dois elementos com data-conferir um por cima
 // do outro (quem se sobrepõe de propósito leva data-pode-sobrepor).
@@ -68,6 +69,7 @@ export function moldura({ r, tema, duracao, estilo, corpo, animacao }) {
 @font-face { font-family: "${tema.serifa}"; src: url("assets/serifa-italico.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }` : ""}
 * { margin:0; padding:0; box-sizing:border-box; }
 html, body { width:${r.w}px; height:${r.h}px; overflow:hidden; background:${tema.escuro}; font-family: "${tema.familia}", Arial, sans-serif; }
+#root { position:relative; width:${r.w}px; height:${r.h}px; overflow:hidden; }
 ${estilo}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${duracao}" data-fps="30" data-width="${r.w}" data-height="${r.h}">${corpo}</div>
