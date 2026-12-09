@@ -1168,7 +1168,7 @@
       "id": "traco-unico",
       "nome": "Traço único",
       "grupo": "sem-gravar",
-      "serve": "Uma linha contínua se desenha sobre o escuro a cada frase, com letras espaçadas e um ponto de cor.",
+      "serve": "Uma linha contínua se desenha a cada frase, sobre fundo escuro, com letras espaçadas.",
       "roteiro": "letra",
       "pele": {
         "cena": "traco"
