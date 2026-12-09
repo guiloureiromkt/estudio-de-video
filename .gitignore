@@ -7,3 +7,7 @@ __pycache__/
 *.bak
 .env
 build/
+
+# Gravações e imagens de quem usa: ficam na máquina, nunca no histórico
+estudio/gravacoes/
+estudio/apoio/

@@ -22,6 +22,7 @@ Confira cada um no terminal. Se faltar algum, o Claude ajuda a instalar.
 | Python 3.10 ou mais novo | a transcrição | `python3 --version` |
 | uv (recomendado) | instalar a parte de Python em segundos | `uv --version` (se faltar: `curl -LsSf https://astral.sh/uv/install.sh \| sh`) |
 | Google Chrome ou Chromium (opcional) | capturar uma página inteira para os estilos de tela, e regerar a mídia de exemplo | `google-chrome --version` |
+| backgroundremover (opcional) | soltar você do fundo da gravação, nos dois estilos que trocam o fundo. Sem ele, você aparece numa moldura | `backgroundremover --help` (se faltar: `pip install backgroundremover`) |
 
 ## Instalar
 
