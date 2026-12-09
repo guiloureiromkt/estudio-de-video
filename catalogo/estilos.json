@@ -2258,6 +2258,62 @@
       ],
       "demo": "docs/demos/recorte-de-revista-9x16.mp4",
       "quadro_de_conferencia": 6.6
+    },
+    {
+      "id": "recorte-que-conta",
+      "nome": "Recorte que conta",
+      "grupo": "sem-gravar",
+      "serve": "Uma moeda em retícula, frase enorme e um número que conta até o valor. O fundo alterna três cores.",
+      "roteiro": "colagem",
+      "pele": {
+        "cena": "conta"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 2,
+          "max": 8,
+          "limite": 28,
+          "obrigatoria": true
+        },
+        {
+          "id": "numero",
+          "tipo": "texto",
+          "rotulo": "Número que conta",
+          "pergunta": "Qual número sobe contando junto com a última frase? Por exemplo: +120 mil.",
+          "limite": 12,
+          "obrigatoria": false
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Quer um título antes das frases?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase fica uns 2 segundos na tela.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/recorte-que-conta-9x16.mp4",
+      "quadro_de_conferencia": 6.6
     }
   ]
 }
