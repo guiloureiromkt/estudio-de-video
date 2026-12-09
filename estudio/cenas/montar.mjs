@@ -46,6 +46,13 @@ const raiz = fs.realpathSync(path.resolve(AQUI, ".."));
   let nome; try { nome = arquivoDeApoio(a, k); } catch (e) { sair(e.message); }
   fs.copyFileSync(real, path.join(saida, nome));
 });
+// As texturas do próprio pacote (papel, retícula), quando o roteiro pede: só nome simples, só de public/texturas.
+(feito.texturas || []).forEach((t) => {
+  if (!/^[a-z0-9-]+\.(png|jpg)$/.test(t)) sair(`Textura com nome inválido: ${t}`);
+  const origem = path.join(AQUI, "../public/texturas", t);
+  if (!fs.existsSync(origem)) sair(`Não achei a textura ${t} em public/texturas. Ela vem com o pacote: atualize o pacote e monte de novo.`);
+  fs.copyFileSync(origem, path.join(saida, "assets", t));
+});
 if (dados.gravacao) {
   const origem = path.resolve(raiz, String(dados.gravacao.arquivo));
   if (!fs.existsSync(origem)) sair(`Não achei a gravação em ${origem}. O arquivo precisa estar na pasta gravacoes/ desta pasta de trabalho.`);

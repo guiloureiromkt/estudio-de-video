@@ -2202,6 +2202,62 @@
       ],
       "demo": "docs/demos/etiquetas-9x16.mp4",
       "quadro_de_conferencia": 7.4
+    },
+    {
+      "id": "recorte-de-revista",
+      "nome": "Recorte de revista",
+      "grupo": "sem-gravar",
+      "serve": "Uma figura recortada em retícula, um círculo de cor atrás e a frase em letras de bilhete de revista.",
+      "roteiro": "colagem",
+      "pele": {
+        "cena": "revista"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 2,
+          "max": 8,
+          "limite": 28,
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Quer um título antes das frases?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase fica uns 2 segundos na tela.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        },
+        {
+          "id": "apoio",
+          "tipo": "arquivo",
+          "rotulo": "Imagem para recortar",
+          "pergunta": "Quer recortar uma foto sua no lugar da figura do estilo?",
+          "pasta": "apoio",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/recorte-de-revista-9x16.mp4",
+      "quadro_de_conferencia": 6.6
     }
   ]
 }

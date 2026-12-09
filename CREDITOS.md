@@ -20,6 +20,7 @@ Vários moldes foram inspirados em vídeos de criadores do Instagram e feitos do
 - **skills/editar-video/** é o [video-use](https://github.com/browser-use/video-use), da Browser Use, licença MIT (o texto está em `skills/editar-video/LICENSE`). Mudança feita aqui: a transcrição roda na própria máquina, com o faster-whisper, em vez de exigir uma chave da ElevenLabs.
 - **Inter** (`estudio/public/fontes/inter.woff2`), fonte de Rasmus Andersson e colaboradores, SIL Open Font License 1.1 (texto em `estudio/public/fontes/OFL.txt`). Livre para uso comercial.
 - **Fraunces** (`estudio/public/fontes/serifa.woff2` e `serifa-italico.woff2`), fonte com serifa de Undercase Type e colaboradores, SIL Open Font License 1.1 (texto em `estudio/public/fontes/OFL-fraunces.txt`). Livre para uso comercial. Só os estilos de cena com letra de revista usam; para trocar, ponha a sua fonte com esses dois nomes de arquivo.
+- **Texturas** (`estudio/public/texturas/`: papel, figura, moeda e mancha): imagens em tons de cinza geradas por código próprio para este pacote, sem foto nem desenho de terceiros. Seguem a mesma licença dos moldes.
 - **Remotion** (instalado pelo `npm ci`): gratuito para pessoa física e empresa de até 3 pessoas, com uso comercial ilimitado. Acima de 3 pessoas, a empresa precisa da licença paga (<https://www.remotion.dev/docs/license>). Conferido em 27/11/2026.
 - **faster-whisper** (transcrição), MIT. O modelo Whisper é da OpenAI, licença MIT.
 
