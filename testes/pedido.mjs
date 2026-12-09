@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Prova do pedido: o texto sai letra por letra como combinado, e o que foi escrito se lê de volta igual.
-// Com --render, roda de verdade um pedido por roteiro de cena (é o portão de cada publicação).
+// Com --render, roda de verdade um pedido por roteiro de cena (é o portão de cada publicação). Uso: node testes/pedido.mjs --render [roteiro ...]
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { montarPedido, lerPedido } = require("../catalogo/pedido.js");
@@ -46,5 +46,60 @@ ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, itens: "Um\nUma linha co
 ok(recusa(() => lerPedido(texto.replace("gravacoes/minha fala.mp4", "gravacoes/../../segredo.txt"), estilo)), "pedido alterado, com caminho para fora da pasta, é recusado na leitura");
 ok(montarPedido("2.0.0-a", estilo, { ...r, titulo: "Linha um\nEstilo: outro" }).split("\n").filter((l) => l.startsWith("Estilo:")).length === 1, "quebra de linha numa resposta de uma linha não cria linha nova no pedido");
 if (!process.argv.includes("--render")) process.exit(falhas ? 1 : 0);
-console.log("  FALHA --render: a rodada de verdade, um pedido por roteiro, entra no portão da publicação e ainda não existe");
-process.exit(1);
+
+// A rodada de verdade: para um estilo de cada roteiro do catálogo, o pedido é escrito com respostas de exemplo, lido de
+// volta, vira o dados.json que o preparo do roteiro pede, e o vídeo sai. No lugar da gravação entra a silhueta de exemplo
+// do pacote, e os tempos da fala são os do exemplo (aqui ninguém transcreve nada). Pesado: rode fora do aplicativo.
+const { execFileSync } = await import("node:child_process");
+const fs = await import("node:fs");
+const path = await import("node:path");
+const { fileURLToPath } = await import("node:url");
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const EST = path.join(RAIZ, "estudio");
+const catalogo = JSON.parse(fs.readFileSync(path.join(RAIZ, "catalogo/estilos.json"), "utf8"));
+const env = { ...process.env, HYPERFRAMES_NO_TELEMETRY: "1", DO_NOT_TRACK: "1" };
+const postos = [];   // o que o teste põe em gravacoes/ e apoio/ e tira no fim
+const por = (de, para) => { fs.mkdirSync(path.dirname(path.join(EST, para)), { recursive: true }); fs.copyFileSync(path.join(EST, de), path.join(EST, para)); postos.push(para); };
+// Depois de --render podem vir nomes de roteiro, para rodar só esses.
+const so = process.argv.slice(process.argv.indexOf("--render") + 1);
+const umPorRoteiro = [...new Map(catalogo.estilos.map((e) => [e.roteiro, e]).reverse()).values()].reverse().filter((e) => !so.length || so.includes(e.roteiro));
+if (!umPorRoteiro.length) { console.log("  FALHA nenhum roteiro com esse nome no catálogo:", so.join(", ")); process.exit(1); }
+console.log(`render: ${umPorRoteiro.length} roteiros (${umPorRoteiro.map((e) => e.roteiro).join(", ")})`);
+for (const e of umPorRoteiro) {
+  try {
+    const roteiro = await import(path.join(EST, "cenas/roteiros", `${e.roteiro}.mjs`));
+    const demo = structuredClone(typeof roteiro.demo === "function" ? roteiro.demo(e.pele, "9x16") : roteiro.demo);
+    // 1. As respostas de quem preenche a tela, tiradas do exemplo do roteiro.
+    const resp = { formato: "9x16" };
+    for (const p of e.perguntas) {
+      if (p.id === "gravacao") { por(demo.gravacao.arquivo, "gravacoes/exemplo-do-teste.mp4"); resp.gravacao = "exemplo-do-teste.mp4"; }
+      else if (p.tipo === "linhas" && Array.isArray(demo[p.id])) resp[p.id] = demo[p.id].map((x) => x.texto).join("\n");
+      else if ((p.id === "titulo" || p.id === "chamada") && demo[p.id] && (p.tipo === "texto" || p.aceita_texto)) resp[p.id] = demo[p.id];
+    }
+    // 2. O pedido vai e volta.
+    const pedido = montarPedido(catalogo.versao, e, resp);
+    const lido = lerPedido(pedido, e);
+    if (lido.id !== e.id || lido.formato !== "9x16") throw new Error("o pedido não se leu de volta");
+    // 3. O dados.json, como o preparo manda: o que o pedido respondeu por cima dos tempos do exemplo.
+    const dados = demo, R = lido.respostas;
+    for (const k of ["titulo", "chamada"]) if (k in R && R[k] !== "automático") dados[k] = R[k] === "sem título" ? null : R[k];
+    for (const k of ["frases", "itens"]) if (Array.isArray(R[k])) dados[k] = R[k].map((texto, i) => ({ ...(demo[k][i] || {}), texto }));
+    if (R.gravacao) dados.gravacao.arquivo = R.gravacao;
+    if (R.apoio === "sem imagens") delete dados.apoio;
+    else (dados.apoio || []).forEach((a, i) => { const para = `apoio/exemplo-do-teste-${i + 1}${path.extname(a.arquivo)}`; por(a.arquivo, para); a.arquivo = para; });
+    // 4. Montar e renderizar, como a instrução manda.
+    const proj = path.join(EST, "out", `${e.id}-9x16`);
+    fs.mkdirSync(proj, { recursive: true });
+    fs.writeFileSync(path.join(proj, "dados.json"), JSON.stringify(dados, null, 2) + "\n");
+    execFileSync("node", ["cenas/montar.mjs", e.id, "--formato", "9x16", "--dados", path.join(proj, "dados.json"), "--saida", proj], { cwd: EST, stdio: "pipe" });
+    fs.rmSync(path.join(proj, "render.mp4"), { force: true });   // um vídeo de rodada anterior não pode passar por este
+    execFileSync("npx", ["hyperframes", "render", "--quality", "looks", "-w", "3", "-o", "render.mp4"], { cwd: proj, stdio: "pipe", env });
+    const sonda = (faixa) => execFileSync("ffprobe", ["-v", "error", "-select_streams", faixa, "-show_entries", "stream=codec_type,width,height", "-of", "csv=p=0", path.join(proj, "render.mp4")]).toString().trim();
+    const video = sonda("v:0"), som = sonda("a:0");
+    ok(video === "video,1080,1920", `${e.roteiro}: o pedido de ${e.id} virou vídeo de 1080 por 1920${video === "video,1080,1920" ? "" : " (saiu " + video + ")"}`);
+    if (R.gravacao) ok(som.startsWith("audio"), `${e.roteiro}: o vídeo de ${e.id} saiu com o som da gravação`);
+  } catch (err) { ok(false, `${e.roteiro}: ${e.id} ${String(err.stderr || err.message).slice(0, 400)}`); }
+}
+for (const f of new Set(postos)) fs.rmSync(path.join(EST, f), { force: true });
+console.log(falhas ? `${falhas} problema(s)` : `pedido: ${umPorRoteiro.length} roteiros renderizados de verdade`);
+process.exit(falhas ? 1 : 0);
