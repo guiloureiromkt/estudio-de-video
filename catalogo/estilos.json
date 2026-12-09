@@ -1,5 +1,5 @@
 {
-  "versao": "2.0.0-a",
+  "versao": "2.0.0-b",
   "data": "2026-12-09",
   "grupos": [
     {
@@ -147,6 +147,101 @@
       ],
       "demo": "docs/demos/lista-em-barras-9x16.mp4",
       "quadro_de_conferencia": 4
+    },
+    {
+      "id": "palavra-gigante",
+      "nome": "Palavra gigante",
+      "grupo": "na-tela",
+      "serve": "Uma palavra ou um número enorme atravessa a tela enquanto imagens cobrem a sua fala.",
+      "roteiro": "fala",
+      "pele": {
+        "titulo": "serifa",
+        "legenda": {
+          "tipo": "limpa",
+          "serifa": false,
+          "peso": 600,
+          "tam": 5.4,
+          "y": 0.74,
+          "lado": "centro",
+          "cor": "claro",
+          "forte": "cor"
+        },
+        "marco": {
+          "tipo": "gigante"
+        },
+        "apoio": "cheia",
+        "chamada": "topo"
+      },
+      "demo": "docs/demos/palavra-gigante-9x16.mp4",
+      "quadro_de_conferencia": 4.9,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "apoio",
+          "tipo": "escolha",
+          "rotulo": "Imagens de apoio",
+          "pergunta": "Quer imagens cobrindo trechos da sua fala?",
+          "opcoes": [
+            "sem imagens",
+            "usar as da pasta apoio/"
+          ],
+          "padrao": "sem imagens",
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        },
+        {
+          "id": "destaque",
+          "tipo": "escolha",
+          "rotulo": "Destaque",
+          "pergunta": "Qual palavra ou número fica enorme na tela?",
+          "opcoes": [
+            "automático"
+          ],
+          "aceita_texto": true,
+          "limite": 14,
+          "padrao": "automático",
+          "avancada": true
+        }
+      ]
     }
   ]
 }
