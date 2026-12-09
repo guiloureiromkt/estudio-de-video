@@ -1143,6 +1143,71 @@
       ]
     },
     {
+      "id": "janela-de-conversa",
+      "nome": "Janela de conversa",
+      "grupo": "na-tela",
+      "serve": "Em cima, uma janela de conversa recebe os seus pontos um a um. Você fala embaixo.",
+      "roteiro": "moldura",
+      "pele": {
+        "cena": "janela"
+      },
+      "demo": "docs/demos/janela-de-conversa-9x16.mp4",
+      "quadro_de_conferencia": 4.6,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "itens",
+          "tipo": "linhas",
+          "rotulo": "Pontos",
+          "pergunta": "Quais pontos entram na janela? Em branco, o Claude tira da sua fala.",
+          "min": 2,
+          "max": 5,
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        }
+      ]
+    },
+    {
       "id": "so-letra",
       "nome": "Só letra",
       "grupo": "sem-gravar",
