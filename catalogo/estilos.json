@@ -1259,6 +1259,54 @@
       ],
       "demo": "docs/demos/forma-que-muda-9x16.mp4",
       "quadro_de_conferencia": 4.6
+    },
+    {
+      "id": "papel-dobrado",
+      "nome": "Papel dobrado",
+      "grupo": "sem-gravar",
+      "serve": "Fundo de cor com dobras de papel e marcas de corte, letra apertada e o título numa etiqueta.",
+      "roteiro": "letra",
+      "pele": {
+        "cena": "dobra"
+      },
+      "perguntas": [
+        {
+          "id": "frases",
+          "tipo": "linhas",
+          "rotulo": "Frases",
+          "pergunta": "Quais são as frases, na ordem em que aparecem?",
+          "min": 2,
+          "max": 8,
+          "limite": 40,
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "texto",
+          "rotulo": "Título",
+          "pergunta": "Quer um título antes das frases?",
+          "limite": 40,
+          "obrigatoria": false
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "narracao",
+          "tipo": "arquivo",
+          "rotulo": "Narração",
+          "pergunta": "Tem uma gravação da sua voz para acompanhar? Sem ela, cada frase fica uns 2 segundos na tela.",
+          "pasta": "gravacoes",
+          "obrigatoria": false
+        }
+      ],
+      "demo": "docs/demos/papel-dobrado-9x16.mp4",
+      "quadro_de_conferencia": 4.6
     }
   ]
 }
