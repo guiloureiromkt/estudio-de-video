@@ -45,7 +45,7 @@ O primeiro número da versão do catálogo é a versão do formato do pedido.
 - Estilo novo, ou pergunta nova de um tipo que já existe, sobe o segundo número. Uma instalação mais antiga só precisa atualizar se o estilo pedido ainda não estiver nela.
 - Tipo de pergunta novo, ou mudança no texto do pedido, sobe o primeiro número. Nesse caso o Claude recusa um pedido de número maior que o da sua pasta e diz para atualizar o pacote.
 
-Para atualizar: `claude plugin update video@estudio-de-video` e depois `node cenas/atualizar-pasta.mjs`, na sua pasta de trabalho.
+Para atualizar: rode `claude plugin marketplace update estudio-de-video && claude plugin update video@estudio-de-video` no terminal, feche e abra o Claude Code e peça a ele *atualize a minha pasta do estúdio de vídeo*. O passo a passo está no [ATUALIZAR.md](../ATUALIZAR.md).
 
 ## Os quatro tipos de pergunta
 

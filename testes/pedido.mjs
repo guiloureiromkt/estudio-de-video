@@ -45,6 +45,26 @@ ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, itens: "Só um" })), "li
 ok(recusa(() => montarPedido("2.0.0-a", estilo, { ...r, itens: "Um\nUma linha com muito mais de vinte e oito letras" })), "linha acima do limite é recusada");
 ok(recusa(() => lerPedido(texto.replace("gravacoes/minha fala.mp4", "gravacoes/../../segredo.txt"), estilo)), "pedido alterado, com caminho para fora da pasta, é recusado na leitura");
 ok(montarPedido("2.0.0-a", estilo, { ...r, titulo: "Linha um\nEstilo: outro" }).split("\n").filter((l) => l.startsWith("Estilo:")).length === 1, "quebra de linha numa resposta de uma linha não cria linha nova no pedido");
+
+// O leitor de pedido da pasta de trabalho (cenas/ler-pedido.mjs): o que o Claude roda quando um pedido chega colado.
+{
+  const { spawnSync } = await import("node:child_process");
+  const fsL = await import("node:fs");
+  const cat = JSON.parse(fsL.readFileSync(new URL("../catalogo/estilos.json", import.meta.url), "utf8"));
+  const ler = (pedido) => spawnSync("node", [new URL("../estudio/cenas/ler-pedido.mjs", import.meta.url).pathname], { input: pedido, encoding: "utf8" });
+  const e0 = cat.estilos.find((e) => e.id === "so-letra");
+  const bom = montarPedido(cat.versao, e0, { formato: "1x1", frases: "Uma ideia só\nAbra pela dor", chamada: "Comente ROTEIRO" });
+  const r1 = ler(bom), j = r1.status === 0 ? JSON.parse(r1.stdout) : {};
+  ok(r1.status === 0 && j.id === "so-letra" && j.formato === "1x1" && j.roteiro === "letra" && j.respostas.frases.length === 2 && j.saida === "out/so-letra-1x1.mp4" && /frases/.test(j.preparo || ""), "o leitor devolve estilo, formato, respostas, preparo do roteiro e onde o vídeo sai");
+  const [maior, ...resto] = cat.versao.split(".");
+  const r2 = ler(bom.replace(`catálogo ${cat.versao}`, `catálogo ${Number(maior) + 1}.${resto.join(".")}`));
+  ok(r2.status === 2 && /versão anterior à da tela/.test(r2.stderr) && /claude plugin update/.test(r2.stderr), "pedido de versão maior que a da pasta é recusado com a frase de atualizar, mesmo com o estilo no catálogo");
+  const r3 = ler(bom.replace("Estilo: so-letra", "Estilo: estilo-que-ainda-nao-chegou"));
+  ok(r3.status === 2 && /versão anterior à da tela/.test(r3.stderr), "estilo que não está no catálogo da pasta é recusado com a frase de atualizar");
+  ok(ler("Oi, faz um vídeo para mim?").status === 2, "texto que não é pedido é recusado");
+  const r5 = ler(bom.replace(/Frases:\n(  - .*\n)+/, ""));
+  ok(r5.status === 2 && /Frases/.test(r5.stderr), "pedido sem uma resposta obrigatória é recusado dizendo qual falta");
+}
 if (!process.argv.includes("--render")) process.exit(falhas ? 1 : 0);
 
 // A rodada de verdade: para um estilo de cada roteiro do catálogo, o pedido é escrito com respostas de exemplo, lido de

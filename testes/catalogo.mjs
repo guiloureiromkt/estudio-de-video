@@ -37,6 +37,9 @@ for (const e of c.estilos) {
 }
 if (process.argv.includes("--completo") && c.estilos.length !== 58) erros.push(`o catálogo tem ${c.estilos.length} estilos, a versão final pede 58`);
 if (!/^\d+\.\d+\.\d+(-[a-z0-9]+)?$/.test(c.versao || "")) erros.push("versão fora do padrão");
+// A página pública dos estilos (docs/estilos.md) sai do catálogo: se o catálogo mudou e ela não, o teste acusa.
+const { spawnSync } = await import("node:child_process");
+if (spawnSync("node", [path.join(RAIZ, "catalogo/gerar-galeria.mjs"), "--conferir"]).status !== 0) erros.push("docs/estilos.md está diferente do catálogo: rode node catalogo/gerar-galeria.mjs");
 erros.forEach((e) => console.log("  FALHA", e));
 console.log(erros.length ? `${erros.length} problema(s)` : `catálogo ${c.versao}: ${c.estilos.length} estilos conferidos`);
 process.exit(erros.length ? 1 : 0);

@@ -1,4 +1,6 @@
-# Galeria de estilos
+# Galeria dos moldes clássicos
+
+Estes são os dez moldes da primeira versão do estúdio. Os estilos da versão 2, que saem em quatro formatos e recebem o pedido pronto, estão em [estilos.md](estilos.md).
 
 Cada molde abaixo é um estilo de vídeo pronto, em Remotion (vídeo feito com código React). As capturas estão no tema neutro do estúdio, com mídia de exemplo: azul onde vai a cor principal da sua marca, verde onde vai a secundária, um boneco onde vai o seu rosto. Para pintar com a sua marca, troque as cores em `estudio/src/tema.ts`: os moldes, as demonstrações e a legenda do `editar-video` leem todos dali.
 

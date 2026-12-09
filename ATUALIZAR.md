@@ -1,40 +1,45 @@
-# Como atualizar o pacote
+# Como atualizar para a versão 2
 
-Para quem mantém o pacote. Quem só usa pode ignorar este arquivo; para receber uma atualização basta `/plugin marketplace update estudio-de-video`.
+Para quem já usava a primeira versão do estúdio, a dos dez moldes. Quem está instalando agora segue o [README.md](README.md) e pode ignorar este arquivo.
 
-## O que este pacote é
+## O que muda
 
-Uma **cópia limpa** de ferramentas que continuam evoluindo em outro lugar. Só passa para cá o que for pedido, sempre pelo mesmo caminho: copiar, tirar o que é pessoal, provar e publicar. De onde veio cada parte, com os commits de origem, está anotado com quem mantém, fora deste repositório.
+- **Entram os estilos do catálogo**: mais de 50, cada um em quatro formatos. Veja em [docs/estilos.md](docs/estilos.md).
+- **Os seus dez moldes continuam.** Nada do que você fez em `src/` é tocado: o seu tema, os seus moldes próprios e as suas props ficam como estão.
+- **As suas cores valem para os estilos novos.** Eles leem o mesmo `src/tema.ts`.
+- **Precisa do Node 22.19 ou mais novo.** A primeira versão rodava com o 20. Confira com `node -v`; se o número for menor, baixe a versão atual em [nodejs.org](https://nodejs.org). O FFmpeg você já tem, se editava vídeo com o pacote (`ffmpeg -version`).
 
-## O que ficou de fora, e por quê
+## Os dois passos
 
-- **Marca pessoal** (cores, fontes, nome, vinhetas): virou o tema neutro `estudio/src/tema.ts` e o `NOME_DA_MARCA` de `estudio/src/Vinhetas.tsx`.
-- **Mídia de exemplo original** (capturas, vídeos, vozes, ilustrações, legendas de fala real): trocada por mídia feita por código (`estudio/demo/gerar-demos.sh`).
-- **Tudo o que depende de gerador pago de imagem, vídeo ou voz.** Decisão de 27/11/2026: o pacote só leva o que roda com o Claude e a máquina de quem usa.
-- **Skills de outros autores** (Remotion, Lottie, roteiro curto): instaladas da fonte pelo README, não copiadas.
+1. No terminal, atualize o pacote (é uma linha só) e depois feche e abra o Claude Code:
 
-## Versões fixadas
+   ```bash
+   claude plugin marketplace update estudio-de-video && claude plugin update video@estudio-de-video
+   ```
 
-- Remotion **4.0.527**, React **19.2.3**, zod **4.5.4** (`estudio/package.json` e `package-lock.json`).
-- faster-whisper **1.2.1** com PyAV **abaixo de 19** (`skills/editar-video/pyproject.toml`): o PyAV 19 tirou um parâmetro que o faster-whisper 1.2.1 usa, e a transcrição quebra.
-- Os três `npx skills add` do README foram conferidos em 27/11/2026.
+2. Abra o Claude Code na pasta onde está a sua pasta `estudio/` e peça: *atualize a minha pasta do estúdio de vídeo*.
 
-## Como passar uma mudança para cá
+O segundo passo baixa cerca de 300 MB (duas bibliotecas e o navegador que desenha os vídeos) e leva de 3 a 10 minutos. No fim, o Claude diz a versão do catálogo que ficou na sua pasta.
 
-Quem atualiza é quem mantém, quando quiser passar adiante um molde novo ou corrigido. Não há rotina automática.
+## O que o segundo passo faz na sua pasta
 
-1. Copiar só o molde que mudou para `estudio/src/<Molde>/`.
-2. Ligar o molde ao tema: cores e fontes vêm de `../tema` (`MARCA`, `ESCURO`, `CLARO`, `FONT`), nunca escritas direto no molde. Mídia nova de exemplo se faz por código, em `estudio/demo/gerar-demos.sh`.
-3. Provar, nesta ordem:
-   - o teste de limpeza de quem mantém (fora deste repositório) → `limpo`
-   - `cd estudio && npx tsc --noEmit` → sem erro
-   - `bash testes/cores-fora-do-tema.sh` → `nenhuma cor de marca fora do tema.ts` (cor nova entra no `estudio/src/tema.ts`, nunca escrita no molde)
-   - `bash testes/galeria.sh` e olhar as capturas que mudaram; se for molde novo, uma ficha nova em `docs/galeria.md`
-   - `bash testes/instalar-limpo.sh` → `Successfully installed plugin: video@estudio-de-video`
-4. Subir a versão em `.claude-plugin/plugin.json`, commitar e dar push.
+- Copia a pasta `cenas/`, que é o motor dos estilos novos, com o catálogo dentro.
+- Acrescenta `hyperframes` e `gsap` ao seu `package.json`.
+- Cria `gravacoes/` (onde entra a sua gravação) e `apoio/` (onde entram as suas imagens).
+- Põe em `public/` as texturas, a letra com serifa e a mídia de exemplo que os estilos usam. Só entra arquivo que ainda não existe; um arquivo seu com o mesmo nome fica como está.
 
-## Acesso
+Ele não muda nada em `src/`, não apaga nem sobrescreve nada em `public/` e não mexe em `out/`.
 
-- O repositório é público: qualquer pessoa instala com o endereço, sem login.
-- Para fechar de novo: `gh repo edit guiloureiromkt/estudio-de-video --visibility private --accept-visibility-change-consequences`.
-- Se algo pessoal escapar para o repositório: fechar na hora (comando acima), limpar e recriar a partir de uma cópia limpa. O que já foi clonado não volta; por isso a limpeza vem antes de cada push.
+## Um detalhe do tema
+
+Alguns estilos usam uma letra com serifa, de revista. O tema da primeira versão não tem essa linha, e nesses estilos entra a fonte do título no lugar. Para ligar a serifa, abra `src/tema.ts` e troque a linha de `FAMILIA` por:
+
+```ts
+const FAMILIA = { titulo: "Inter", corpo: "Inter", serifa: "Fraunces" };
+```
+
+Se você já trocou a fonte do título, mantenha a sua e acrescente só o `serifa: "Fraunces"`.
+
+## Se precisar voltar
+
+A primeira versão fica guardada no repositório com a marca `v1.2.0`. Para usar essa, peça ao Claude: *instale o estúdio de vídeo pela marca v1.2.0*. Ele baixa o repositório nessa marca para uma pasta e instala a partir dela (`claude plugin marketplace add <pasta>`). A sua pasta de trabalho continua funcionando com os moldes; a pasta `cenas/` só fica sem uso.
