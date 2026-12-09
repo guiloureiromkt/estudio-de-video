@@ -674,6 +674,74 @@
           "avancada": true
         }
       ]
+    },
+    {
+      "id": "legenda-na-caixa",
+      "nome": "Legenda na caixa",
+      "grupo": "na-tela",
+      "serve": "Legenda numa caixa de cor colada ao texto, com a palavra-chave em itálico.",
+      "roteiro": "fala",
+      "pele": {
+        "titulo": "caixa",
+        "legenda": {
+          "tipo": "caixa",
+          "serifa": false,
+          "peso": 700,
+          "tam": 5.2,
+          "y": 0.53,
+          "lado": "centro",
+          "cor": "claro",
+          "forte": "italico"
+        },
+        "marco": null,
+        "apoio": null,
+        "chamada": "topo"
+      },
+      "demo": "docs/demos/legenda-na-caixa-9x16.mp4",
+      "quadro_de_conferencia": 1.5,
+      "perguntas": [
+        {
+          "id": "gravacao",
+          "tipo": "arquivo",
+          "rotulo": "Gravação",
+          "pergunta": "Qual é o arquivo da sua gravação?",
+          "pasta": "gravacoes",
+          "obrigatoria": true
+        },
+        {
+          "id": "titulo",
+          "tipo": "escolha",
+          "rotulo": "Título",
+          "pergunta": "Como fica o título?",
+          "opcoes": [
+            "automático",
+            "sem título"
+          ],
+          "aceita_texto": true,
+          "limite": 60,
+          "obrigatoria": true
+        },
+        {
+          "id": "chamada",
+          "tipo": "texto",
+          "rotulo": "Chamada final",
+          "pergunta": "O que você quer que quem assiste faça no fim?",
+          "limite": 24,
+          "obrigatoria": false
+        },
+        {
+          "id": "legenda",
+          "tipo": "escolha",
+          "rotulo": "Legenda",
+          "pergunta": "Legenda no tempo da fala?",
+          "opcoes": [
+            "com legenda",
+            "sem legenda"
+          ],
+          "padrao": "com legenda",
+          "avancada": true
+        }
+      ]
     }
   ]
 }
